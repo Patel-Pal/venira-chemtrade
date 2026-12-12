@@ -23,7 +23,7 @@ export function ProductImage({ src, alt, sizes, priority }: { src?: string; alt:
   if (!url) {
     // Clearly-marked placeholder: no product photo has been supplied yet.
     return (
-      <Box aria-label={`${alt} - image pending`} role="img" sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: `linear-gradient(145deg, ${brand.skyLight}, #fff 55%, ${brand.greenLight})` }}>
+      <Box aria-label={`${alt} - image pending`} role="img" sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: `linear-gradient(145deg, ${brand.skyLight}, ${brand.paper} 55%, ${brand.greenLight})` }}>
         <Image src="/images/logo-mark.png" alt="" width={84} height={77} style={{ opacity: 0.35, width: '34%', height: 'auto' }} />
       </Box>
     );
@@ -44,7 +44,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
       transition={{ type: 'spring', stiffness: 320, damping: 26 }}
       style={{ position: 'relative', height: '100%' }}
     >
-      <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: '#fff', borderRadius: 5, border: `1px solid ${brand.line}`, overflow: 'hidden', boxShadow: shadows.soft, transition: 'box-shadow .25s, border-color .25s', '&:hover': { boxShadow: shadows.lift, borderColor: `${brand.sky}88` }, '&:hover .qv': { opacity: 1 }, '& .pimg img': { transition: 'transform .5s ease' }, '&:hover .pimg img': { transform: 'scale(1.06)' } }}>
+      <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'background.paper', borderRadius: 5, border: `1px solid ${brand.line}`, overflow: 'hidden', boxShadow: shadows.soft, transition: 'box-shadow .25s, border-color .25s', '&:hover': { boxShadow: shadows.lift, borderColor: `${brand.sky}88` }, '&:hover .qv': { opacity: 1 }, '& .pimg img': { transition: 'transform .5s ease' }, '&:hover .pimg img': { transform: 'scale(1.06)' } }}>
         <Box className="pimg" sx={{ position: 'relative', aspectRatio: '1 / 1', bgcolor: brand.canvas, overflow: 'hidden', borderBottom: `1px solid ${brand.line}` }}>
           <Link href={`/products/${product.slug}`} aria-label={product.name} style={{ position: 'absolute', inset: 0, zIndex: 1 }} />
           <ProductImage src={product.image?.url} alt={product.image?.alt ?? product.name} priority={priority} sizes="(max-width:600px) 50vw, (max-width:1200px) 33vw, 25vw" />
@@ -57,7 +57,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
             onClick={toggle}
             aria-label={inWishlist ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             aria-pressed={inWishlist}
-            sx={{ position: 'absolute', top: 6, right: 6, zIndex: 2, bgcolor: 'rgba(255,255,255,.92)', '&:hover': { bgcolor: '#fff' } }}
+            sx={{ position: 'absolute', top: 6, right: 6, zIndex: 2, bgcolor: 'rgba(255,255,255,.92)', '&:hover': { bgcolor: 'background.paper' } }}
           >
             {inWishlist ? <FavoriteIcon sx={{ color: '#d6336c' }} /> : <FavoriteBorderIcon />}
           </IconButton>
@@ -80,15 +80,15 @@ export default function ProductCard({ product, priority = false }: { product: Pr
             <Price minPaise={product.minPricePaise} maxPaise={product.maxPricePaise} comparePaise={product.compareAtPaise} onRequest={product.priceOnRequest} size="sm" />
           </Box>
           {canBuy ? (
-            <Button variant="contained" size="small" startIcon={<AddShoppingCartIcon />} onClick={() => addToCart(product.firstVariantId!, 1, product.name)} sx={{ mt: 1 }} fullWidth>
+            <Button variant="contained" size="small" startIcon={<AddShoppingCartIcon />} onClick={() => addToCart(product.firstVariantId!, 1, product.name)} sx={{ mt: 1, px: { xs: 1, sm: 2.75 }, fontSize: { xs: '0.8125rem', sm: '0.875rem' }, '& .MuiButton-startIcon': { display: { xs: 'none', sm: 'inherit' } } }} fullWidth>
               Add to cart
             </Button>
           ) : product.priceOnRequest ? (
-            <Button variant="outlined" size="small" component={Link} href={`/contact?product=${encodeURIComponent(product.name)}`} sx={{ mt: 1 }} fullWidth>
+            <Button variant="outlined" size="small" component={Link} href={`/contact?product=${encodeURIComponent(product.name)}`} sx={{ mt: 1, px: { xs: 1, sm: 2.75 }, fontSize: { xs: '0.8125rem', sm: '0.875rem' }, '& .MuiButton-startIcon': { display: { xs: 'none', sm: 'inherit' } } }} fullWidth>
               Request a quote
             </Button>
           ) : (
-            <Button variant="outlined" size="small" disabled sx={{ mt: 1 }} fullWidth>Out of stock</Button>
+            <Button variant="outlined" size="small" disabled sx={{ mt: 1, px: { xs: 1, sm: 2.75 }, fontSize: { xs: '0.8125rem', sm: '0.875rem' }, '& .MuiButton-startIcon': { display: { xs: 'none', sm: 'inherit' } } }} fullWidth>Out of stock</Button>
           )}
         </Box>
       </Box>

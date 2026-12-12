@@ -17,7 +17,7 @@ const Row = ({ label, value, strong, positive }: { label: string; value: string;
 export default function OrderSummary({ cart, shippingLabel, children }: { cart: PricedCart; shippingLabel?: string; children?: React.ReactNode }) {
   const t = cart.totals;
   return (
-    <Box sx={{ position: 'relative', overflow: 'hidden', bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 5, p: 2.5, display: 'grid', gap: 1.5, boxShadow: shadows.lift, '&::before': { content: '""', position: 'absolute', top: 0, left: 0, right: 0, height: 4, background: `linear-gradient(90deg, ${brand.sky}, ${brand.green})` } }}>
+    <Box sx={{ position: 'relative', overflow: 'hidden', bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 5, p: 2.5, display: 'grid', gap: 1.5, boxShadow: shadows.lift, '&::before': { content: '""', position: 'absolute', top: 0, left: 0, right: 0, height: 4, background: `linear-gradient(90deg, ${brand.sky}, ${brand.green})` } }}>
       <Typography variant="h5" component="h2" sx={{ color: 'primary.dark', pt: 0.5 }}>Order summary</Typography>
       <Row label="Subtotal" value={formatPaise(t.subtotalPaise)} />
       {t.discountPaise > 0 && <Row label={`Discount${cart.coupon ? ` (${cart.coupon.code})` : ''}`} value={`− ${formatPaise(t.discountPaise)}`} positive />}

@@ -47,7 +47,7 @@ export function ProfilePanel() {
         Object.entries(fieldErrors(e)).forEach(([k, m]) => setError(k as never, { message: m }));
         notify(e instanceof Error ? e.message : 'Update failed', 'error');
       }
-    })} sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 5, p: { xs: 2, md: 3 }, display: 'grid', gap: 2, maxWidth: 560 }}>
+    })} sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 5, p: { xs: 2, md: 3 }, display: 'grid', gap: 2, maxWidth: 560 }}>
       {user && !user.emailVerified && <Alert severity="warning">Your email is not verified yet. Check your inbox for the verification link.</Alert>}
       <TextField label="Full name" error={Boolean(errors.name)} helperText={errors.name?.message} {...register('name')} />
       <TextField label="Email" value={user?.email ?? ''} disabled helperText="Contact support to change your email" />
@@ -64,7 +64,7 @@ export function PasswordPanel() {
     <Box component="form" noValidate onSubmit={handleSubmit(async (v) => {
       try { const r = await post<{ message: string }>('/api/auth/change-password', v); notify(r.message); reset(); }
       catch (e) { Object.entries(fieldErrors(e)).forEach(([k, m]) => setError(k as never, { message: m })); notify(e instanceof Error ? e.message : 'Failed', 'error'); }
-    })} sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 5, p: { xs: 2, md: 3 }, display: 'grid', gap: 2, maxWidth: 560 }}>
+    })} sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 5, p: { xs: 2, md: 3 }, display: 'grid', gap: 2, maxWidth: 560 }}>
       <TextField label="Current password" type="password" autoComplete="current-password" error={Boolean(errors.currentPassword)} helperText={errors.currentPassword?.message} {...register('currentPassword')} />
       <TextField label="New password" type="password" autoComplete="new-password" error={Boolean(errors.newPassword)} helperText={errors.newPassword?.message ?? 'At least 8 characters with a letter and a number'} {...register('newPassword')} />
       <Button type="submit" variant="contained" disabled={isSubmitting} sx={{ justifySelf: 'start' }}>Update password</Button>
@@ -81,7 +81,7 @@ export function AddressesPanel() {
   if (isLoading) return <Skeleton variant="rounded" height={160} sx={{ borderRadius: 5 }} />;
   if (error) return <ErrorNote error={error} />;
   if (editing) return (
-    <Box sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 5, p: { xs: 2, md: 3 } }}>
+    <Box sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 5, p: { xs: 2, md: 3 } }}>
       <Typography variant="h5" component="h2" sx={{ mb: 2 }}>{editing === 'new' ? 'Add address' : 'Edit address'}</Typography>
       <AddressForm address={editing === 'new' ? undefined : editing} onCancel={() => setEditing(null)} onSaved={() => { qc.invalidateQueries({ queryKey: qk.addresses }); setEditing(null); notify('Address saved'); }} />
     </Box>
@@ -92,7 +92,7 @@ export function AddressesPanel() {
       {data.length === 0 ? <EmptyState icon={<PlaceOutlinedIcon fontSize="large" />} title="No saved addresses" body="Add a delivery address to check out faster." /> : (
         <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
           {data.map((a) => (
-            <Box key={a.id} sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 4, p: 2.5 }}>
+            <Box key={a.id} sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 4, p: 2.5 }}>
               <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 1 }}>
                 {a.label && <Chip size="small" label={a.label} />}
                 {a.isDefaultShipping && <Chip size="small" color="primary" label="Default shipping" />}
@@ -121,7 +121,7 @@ export function OrdersPanel() {
   return (
     <Box sx={{ display: 'grid', gap: 1.5 }}>
       {data.items.map((o) => (
-        <Box key={o.id} component={Link} href={`/orders/${o.id}`} sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, alignItems: 'center', bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 4, p: 2.5, textDecoration: 'none', transition: 'box-shadow .2s', '&:hover': { boxShadow: '0 8px 24px rgba(16,36,63,.1)' } }}>
+        <Box key={o.id} component={Link} href={`/orders/${o.id}`} sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, alignItems: 'center', bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 4, p: 2.5, textDecoration: 'none', transition: 'box-shadow .2s', '&:hover': { boxShadow: '0 8px 24px rgba(16,36,63,.1)' } }}>
           <Box>
             <Typography sx={{ fontWeight: 800 }}>{o.orderNumber}</Typography>
             <Typography variant="caption" color="text.secondary">{new Date(o.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' })}</Typography>
@@ -154,7 +154,7 @@ export function MyReviewsPanel() {
   return (
     <Box sx={{ display: 'grid', gap: 1.5 }}>
       {data.items.map((r) => (
-        <Box key={r.id} sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 4, p: 2.5 }}>
+        <Box key={r.id} sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 4, p: 2.5 }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}>
             {r.product ? <Typography component={Link} href={`/products/${r.product.slug}`} sx={{ fontWeight: 700 }}>{r.product.name}</Typography> : <span />}
             <StatusChip status={r.status} />

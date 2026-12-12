@@ -38,7 +38,7 @@ const STEPS = ['Customer', 'Delivery', 'Shipping', 'Review', 'Payment'];
 interface CheckoutResult { orderId: string; orderNumber: string; razorpayOrderId: string; amountPaise: number; currency: string; keyId: string; customer: { name: string; email: string; phone?: string } }
 
 const Card = ({ children, title }: { children: React.ReactNode; title: string }) => (
-  <Box sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 5, p: { xs: 2, md: 3 }, display: 'grid', gap: 2, boxShadow: shadows.soft }}>
+  <Box sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 5, p: { xs: 2, md: 3 }, display: 'grid', gap: 2, boxShadow: shadows.soft }}>
     <Typography variant="h5" component="h2" sx={{ color: 'primary.dark', display: 'flex', alignItems: 'center', gap: 1.25 }}>
       <Box component="span" aria-hidden sx={{ width: 5, height: 22, borderRadius: 3, background: `linear-gradient(180deg, ${brand.sky}, ${brand.green})` }} />
       {title}
@@ -140,7 +140,7 @@ export default function CheckoutFlow() {
 
   return (
     <Box>
-      <Stepper activeStep={step} alternativeLabel sx={{ mb: { xs: 3, md: 4 }, p: { xs: 1.5, md: 2.5 }, bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 5, boxShadow: shadows.soft, '& .MuiStepLabel-label': { fontSize: { xs: '0.7rem', md: '0.85rem' }, fontWeight: 600 }, '& .MuiStepLabel-label.Mui-active': { color: brand.navy, fontWeight: 800 }, '& .MuiStepIcon-root': { fontSize: { xs: '1.5rem', md: '1.9rem' } }, '& .MuiStepIcon-root.Mui-active': { color: brand.navy, filter: `drop-shadow(0 0 6px ${brand.sky}99)` }, '& .MuiStepIcon-root.Mui-completed': { color: brand.green }, '& .MuiStepConnector-line': { borderTopWidth: 3, borderRadius: 2, borderColor: brand.line }, '& .Mui-active .MuiStepConnector-line, & .Mui-completed .MuiStepConnector-line': { borderColor: brand.green } }}>
+      <Stepper activeStep={step} alternativeLabel sx={{ mb: { xs: 3, md: 4 }, p: { xs: 1.5, md: 2.5 }, bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 5, boxShadow: shadows.soft, '& .MuiStepLabel-label': { fontSize: { xs: '0.7rem', md: '0.85rem' }, fontWeight: 600 }, '& .MuiStepLabel-label.Mui-active': { color: brand.navy, fontWeight: 800 }, '& .MuiStepIcon-root': { fontSize: { xs: '1.5rem', md: '1.9rem' } }, '& .MuiStepIcon-root.Mui-active': { color: brand.navy, filter: `drop-shadow(0 0 6px ${brand.sky}99)` }, '& .MuiStepIcon-root.Mui-completed': { color: brand.green }, '& .MuiStepConnector-line': { borderTopWidth: 3, borderRadius: 2, borderColor: brand.line }, '& .Mui-active .MuiStepConnector-line, & .Mui-completed .MuiStepConnector-line': { borderColor: brand.green } }}>
         {STEPS.map((s) => <Step key={s}><StepLabel>{s}</StepLabel></Step>)}
       </Stepper>
 
@@ -184,7 +184,7 @@ export default function CheckoutFlow() {
             <Card title="Shipping method">
               <RadioGroup value={effectiveShip ?? ''} onChange={(e) => setShipId(e.target.value)} aria-label="Shipping method">
                 {cart.shippingMethods.map((m) => (
-                  <FormControlLabel key={m.id} value={m.id} control={<Radio />} sx={{ ...optionSx, border: `1.5px solid ${m.id === effectiveShip ? brand.navy : brand.line}`, bgcolor: m.id === effectiveShip ? brand.skyLight : '#fff' }}
+                  <FormControlLabel key={m.id} value={m.id} control={<Radio />} sx={{ ...optionSx, border: `1.5px solid ${m.id === effectiveShip ? brand.navy : brand.line}`, bgcolor: m.id === effectiveShip ? brand.skyLight : 'background.paper' }}
                     label={<Box><Typography sx={{ fontWeight: 700 }}>{m.name} · {m.pricePaise === 0 ? 'Free' : formatPaise(m.pricePaise)}</Typography>{m.description && <Typography variant="body2" color="text.secondary">{m.description}</Typography>}{m.estimatedDays && <Typography variant="caption" color="text.secondary">Delivery in {m.estimatedDays} days</Typography>}{m.freeAbovePaise ? <Typography variant="caption" display="block" color="success.dark">Free above {formatPaise(m.freeAbovePaise)}</Typography> : null}</Box>} />
                 ))}
               </RadioGroup>

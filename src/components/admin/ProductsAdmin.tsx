@@ -1,5 +1,6 @@
 'use client';
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { brand, tones } from '@/theme/tokens';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -46,8 +47,8 @@ export default function ProductsAdmin() {
   const cols: Column<Row>[] = [
     { key: 'name', label: 'Product', primary: true, render: (r) => (
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-        <Avatar variant="rounded" src={optimizedImage(r.image ?? undefined, 80)} sx={{ width: 40, height: 40, bgcolor: '#E3F2F8', color: '#2B5290', fontSize: '0.8rem' }}>{r.name[0]}</Avatar>
-        <Box sx={{ minWidth: 0 }}><b>{r.name}</b>{r.dataStatus === 'pending_admin_input' && <Chip size="small" label="Info pending" sx={{ ml: 1, height: 20, bgcolor: '#FFF4DB', color: '#8A5A00' }} />}</Box>
+        <Avatar variant="rounded" src={optimizedImage(r.image ?? undefined, 80)} sx={{ width: 40, height: 40, bgcolor: brand.skyLight, color: brand.navy, fontSize: '0.8rem' }}>{r.name[0]}</Avatar>
+        <Box sx={{ minWidth: 0 }}><b>{r.name}</b>{r.dataStatus === 'pending_admin_input' && <Chip size="small" label="Info pending" sx={{ ml: 1, height: 20, bgcolor: tones.warning.bg, color: tones.warning.fg }} />}</Box>
       </Box>
     ) },
     { key: 'category', label: 'Category' },

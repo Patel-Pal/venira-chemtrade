@@ -70,9 +70,9 @@ export function LoginForm() {
       {formError && <Alert severity="error">{formError}</Alert>}
       <TextField label="Email" type="email" autoComplete="email" error={Boolean(errors.email)} helperText={errors.email?.message} {...register('email')} />
       <PasswordField autoComplete="current-password" error={Boolean(errors.password)} helper={errors.password?.message} reg={register('password')} />
-      <Box sx={{ textAlign: 'right', mt: -1 }}><Typography component={Link} href="/forgot-password" variant="body2" sx={{ color: 'primary.main', fontWeight: 600 }}>Forgot password?</Typography></Box>
+      <Box sx={{ textAlign: 'right', mt: -1.5 }}><Typography component={Link} href="/forgot-password" variant="body2" sx={{ color: 'primary.main', fontWeight: 600, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>Forgot password?</Typography></Box>
       <Button type="submit" variant="contained" size="large" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</Button>
-      <Typography variant="body2" textAlign="center">New here? <Link href={`/register?next=${encodeURIComponent(next)}`} style={{ fontWeight: 700 }}>Create an account</Link></Typography>
+      <Typography variant="body2" textAlign="center">New here? <Link href={`/register?next=${encodeURIComponent(next)}`} style={{ fontWeight: 700, display: 'inline-block', padding: '12px 4px' }}>Create an account</Link></Typography>
     </Box>
   );
 }
@@ -102,7 +102,7 @@ export function RegisterForm() {
       <TextField label="Mobile number (optional)" type="tel" autoComplete="tel" error={Boolean(errors.phone)} helperText={errors.phone?.message} {...register('phone', { setValueAs: (v) => (v ? v : undefined) })} />
       <PasswordField autoComplete="new-password" error={Boolean(errors.password)} helper={errors.password?.message ?? 'At least 8 characters with a letter and a number'} reg={register('password')} />
       <Button type="submit" variant="contained" size="large" disabled={busy}>{busy ? 'Creating account…' : 'Create account'}</Button>
-      <Typography variant="body2" textAlign="center">Already have an account? <Link href={`/login?next=${encodeURIComponent(next)}`} style={{ fontWeight: 700 }}>Sign in</Link></Typography>
+      <Typography variant="body2" textAlign="center">Already have an account? <Link href={`/login?next=${encodeURIComponent(next)}`} style={{ fontWeight: 700, display: 'inline-block', padding: '12px 4px' }}>Sign in</Link></Typography>
     </Box>
   );
 }
@@ -117,7 +117,7 @@ export function ForgotForm() {
       {msg && <Alert severity="success">{msg}</Alert>}
       <TextField label="Email" type="email" autoComplete="email" error={Boolean(errors.email)} helperText={errors.email?.message} {...register('email')} />
       <Button type="submit" variant="contained" size="large" disabled={busy}>Send reset link</Button>
-      <Typography variant="body2" textAlign="center"><Link href="/login" style={{ fontWeight: 700 }}>Back to sign in</Link></Typography>
+      <Typography variant="body2" textAlign="center"><Link href="/login" style={{ fontWeight: 700, display: 'inline-block', padding: '12px 4px' }}>Back to sign in</Link></Typography>
     </Box>
   );
 }

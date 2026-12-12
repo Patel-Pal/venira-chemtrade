@@ -14,7 +14,7 @@ import { get } from '@/lib/api-client';
 import { qk } from '@/lib/query-keys';
 import { Column, DataTable, PageHeader, Panel, dateTime, money } from './ui';
 import { ErrorNote, StatusChip } from '@/components/common/ui';
-import { brand, shadows } from '@/theme/tokens';
+import { brand, shadows, status } from '@/theme/tokens';
 
 const RevenueChart = dynamic(() => import('./Charts').then((m) => m.RevenueChart), { ssr: false, loading: () => <Skeleton variant="rounded" height={280} /> });
 const OrdersBar = dynamic(() => import('./Charts').then((m) => m.OrdersBar), { ssr: false, loading: () => <Skeleton variant="rounded" height={240} /> });
@@ -34,9 +34,9 @@ export interface DashboardData {
 const RANGES = [['today', 'Today'], ['yesterday', 'Yesterday'], ['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['month', 'This month'], ['custom', 'Custom']] as const;
 
 function Kpi({ label, value, hint, tone = 'navy', highlight = false }: { label: string; value: string; hint?: string; tone?: 'navy' | 'sky' | 'green' | 'warn'; highlight?: boolean }) {
-  const color = { navy: brand.navy, sky: '#2B88A6', green: brand.greenDark, warn: '#B45309' }[tone];
+  const color = { navy: brand.navy, sky: status.info, green: brand.greenDark, warn: status.warning }[tone];
   return (
-    <Box sx={{ position: 'relative', overflow: 'hidden', border: `1px solid ${highlight ? brand.navy : brand.line}`, borderRadius: 4, p: 2.25, boxShadow: shadows.soft, transition: 'transform .2s, box-shadow .2s', '&:hover': { transform: 'translateY(-3px)', boxShadow: shadows.lift }, ...(highlight ? { background: `linear-gradient(135deg, ${brand.navy}, ${brand.navyDark})`, color: '#fff' } : { background: `linear-gradient(180deg, ${color}0F, #fff 55%)`, borderTop: `3px solid ${color}` }) }}>
+    <Box sx={{ position: 'relative', overflow: 'hidden', border: `1px solid ${highlight ? brand.navy : brand.line}`, borderRadius: 4, p: 2.25, boxShadow: shadows.soft, transition: 'transform .2s, box-shadow .2s', '&:hover': { transform: 'translateY(-3px)', boxShadow: shadows.lift }, ...(highlight ? { background: `linear-gradient(135deg, ${brand.navy}, ${brand.navyDark})`, color: '#fff' } : { background: `linear-gradient(180deg, ${color}0F, ${brand.paper} 55%)`, borderTop: `3px solid ${color}` }) }}>
       {highlight && <Box aria-hidden component="svg" viewBox="0 0 100 100" sx={{ position: 'absolute', right: -14, bottom: -18, width: 110, height: 110, opacity: 0.15 }}><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" /></Box>}
       <Typography variant="caption" sx={{ fontWeight: 600, color: highlight ? 'rgba(255,255,255,.8)' : 'text.secondary' }}>{label}</Typography>
       <Typography sx={{ fontSize: { xs: '1.35rem', md: '1.6rem' }, fontWeight: 800, color: highlight ? '#fff' : 'text.primary', mt: 0.25, position: 'relative' }}>{value}</Typography>
@@ -63,7 +63,7 @@ export default function DashboardView({ base = '/api/admin/dashboard', title = '
   return (
     <Box>
       <PageHeader title={title} subtitle="Store performance at a glance" actions={
-        <ToggleButtonGroup exclusive size="small" value={range} onChange={(_, v) => v && setRange(v)} aria-label="Date range" sx={{ flexWrap: 'wrap', bgcolor: '#fff' }}>
+        <ToggleButtonGroup exclusive size="small" value={range} onChange={(_, v) => v && setRange(v)} aria-label="Date range" sx={{ flexWrap: 'wrap', bgcolor: 'background.paper' }}>
           {RANGES.map(([v, l]) => <ToggleButton key={v} value={v} sx={{ textTransform: 'none', px: 1.5 }}>{l}</ToggleButton>)}
         </ToggleButtonGroup>
       } />

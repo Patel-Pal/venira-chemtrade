@@ -3,7 +3,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { LogoFull } from '@/components/common/Logo';
-import { brand, shadows } from '@/theme/tokens';
+import { brand, gradientText, shadows } from '@/theme/tokens';
 
 export default function NotFound() {
   return (
@@ -15,9 +15,9 @@ export default function NotFound() {
       <Box aria-hidden component="svg" viewBox="0 0 100 100" sx={{ position: 'absolute', left: '-4%', bottom: '6%', width: 280, height: 280, opacity: 0.08, color: brand.greenDark }}>
         <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
       </Box>
-      <Box sx={{ position: 'relative', maxWidth: 480, bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 7, boxShadow: shadows.lift, p: { xs: 3, md: 5 } }}>
+      <Box sx={{ position: 'relative', maxWidth: 480, bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 7, boxShadow: shadows.lift, p: { xs: 3, md: 5 } }}>
         <LogoFull height={130} />
-        <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: '5.5rem', fontWeight: 600, lineHeight: 1, mt: 2, background: `linear-gradient(135deg, ${brand.navy}, ${brand.sky} 60%, ${brand.green})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>404</Typography>
+        <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: '5.5rem', fontWeight: 600, lineHeight: 1, mt: 2, ...gradientText(`linear-gradient(135deg, ${brand.navy}, ${brand.sky} 60%, ${brand.green})`, brand.navyDark) }}>404</Typography>
         <Typography variant="h3" component="h1" sx={{ mt: 1, color: 'primary.dark' }}>We can&apos;t find that page</Typography>
         <Typography color="text.secondary" sx={{ mt: 1.5 }}>The link may be broken or the page may have moved.</Typography>
         <Box sx={{ mt: 3, display: 'flex', gap: 1.5, justifyContent: 'center', flexWrap: 'wrap' }}>

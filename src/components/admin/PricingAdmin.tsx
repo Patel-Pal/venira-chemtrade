@@ -91,7 +91,7 @@ export default function PricingAdmin() {
         <Button type="submit" variant="outlined">Search</Button>
       </Box>
 
-      <Box sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 4, overflow: 'hidden', boxShadow: shadows.soft }}>
+      <Box sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 4, overflow: 'hidden', boxShadow: shadows.soft }}>
         <TableContainer sx={{ maxHeight: '68vh' }}>
           <Table size="small" stickyHeader aria-label="Pricing table">
             <TableHead>

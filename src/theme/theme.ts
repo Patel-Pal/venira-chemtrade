@@ -1,6 +1,6 @@
 'use client';
 import { createTheme, type ThemeOptions } from '@mui/material/styles';
-import { brand, radius, shadows } from './tokens';
+import { belowMd, brand, radius, shadows, status } from './tokens';
 
 const display = 'var(--font-display), Georgia, "Times New Roman", serif';
 const body = 'var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
@@ -14,8 +14,10 @@ const base: ThemeOptions = {
     mode: 'light',
     primary: { main: brand.navy, dark: brand.navyDark, light: brand.sky, contrastText: '#fff' },
     secondary: { main: brand.greenDark, light: brand.green, contrastText: '#fff' },
-    info: { main: brand.sky },
-    success: { main: '#2E7D32' },
+    info: { main: status.info, light: brand.sky, contrastText: '#fff' },
+    success: { main: status.success },
+    warning: { main: status.warning, contrastText: '#fff' },
+    error: { main: status.error },
     background: { default: brand.canvas, paper: brand.paper },
     text: { primary: brand.ink, secondary: brand.muted },
     divider: brand.line,
@@ -37,11 +39,15 @@ const base: ThemeOptions = {
   components: {
     MuiCssBaseline: {
       styleOverrides: {
-        html: { scrollBehavior: 'smooth', WebkitTextSizeAdjust: '100%' },
-        body: { overflowX: 'hidden', WebkitFontSmoothing: 'antialiased', backgroundImage: 'url(/images/molecules.svg)', backgroundRepeat: 'repeat', backgroundSize: '560px 560px', backgroundAttachment: 'fixed' },
+        // The storefront is light-only: declaring it stops mobile browsers' "force dark" / auto-dark from
+        // inverting parts of the page (the cause of mixed light/dark areas on Android Chrome & Samsung Internet).
+        html: { colorScheme: 'light', scrollBehavior: 'smooth', WebkitTextSizeAdjust: '100%', textSizeAdjust: '100%' },
+        // background-attachment:fixed is unsupported / janky on iOS Safari, so it is desktop-only.
+        body: { overflowX: 'hidden', paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)', WebkitFontSmoothing: 'antialiased', WebkitTapHighlightColor: 'transparent', backgroundImage: 'url(/images/molecules.svg)', backgroundRepeat: 'repeat', backgroundSize: '560px 560px', backgroundAttachment: 'scroll', '@media (min-width:900px)': { backgroundAttachment: 'fixed' } },
         '@media (prefers-reduced-motion: reduce)': { html: { scrollBehavior: 'auto' }, '*': { animationDuration: '0.01ms !important', transitionDuration: '0.01ms !important' } },
         'a': { color: 'inherit' },
-        ':focus-visible': { outline: `3px solid ${brand.sky}`, outlineOffset: 2 },
+        // Navy (not sky) so the ring keeps >= 3:1 contrast on white surfaces.
+        ':focus-visible': { outline: `3px solid ${brand.navy}`, outlineOffset: 2 },
       },
     },
     MuiButton: {
@@ -49,29 +55,32 @@ const base: ThemeOptions = {
       styleOverrides: {
         root: { borderRadius: radius.sm + 2, minHeight: 44, paddingInline: 22 },
         sizeLarge: { minHeight: 52, fontSize: '1rem', paddingInline: 30 },
-        sizeSmall: { minHeight: 36 },
+        // 36px is fine for a mouse; phones/tablets get the 44px minimum touch target.
+        sizeSmall: { minHeight: 36, [belowMd]: { minHeight: 44 } },
         contained: { transition: 'transform .2s, box-shadow .2s, background .2s' },
         containedPrimary: { background: `linear-gradient(135deg, ${brand.navy}, ${brand.navyDark})`, boxShadow: '0 4px 14px rgba(43,82,144,.28)', '&:hover': { background: `linear-gradient(135deg, ${brand.navyDark}, ${brand.navyDeep})`, transform: 'translateY(-1px)', boxShadow: '0 8px 20px rgba(43,82,144,.35)' }, '&:active': { transform: 'none' } },
         outlinedPrimary: { borderWidth: 1.5, '&:hover': { borderWidth: 1.5, background: brand.skyLight } },
       },
       variants: [
-        { props: { variant: 'soft' as never }, style: { background: brand.skyLight, color: brand.navy, '&:hover': { background: '#d3ebf5' } } },
+        { props: { variant: 'soft' as never }, style: { background: brand.skyLight, color: brand.navy, '&:hover': { background: brand.skyHover } } },
       ],
     },
+    MuiPaginationItem: { styleOverrides: { root: { [belowMd]: { minWidth: 44, height: 44, borderRadius: radius.sm } } } },
+    MuiLink: { styleOverrides: { root: { textUnderlineOffset: 3 } } },
     MuiIconButton: { styleOverrides: { root: { minWidth: 44, minHeight: 44 } } },
     MuiCard: { defaultProps: { elevation: 0 }, styleOverrides: { root: { borderRadius: radius.lg, border: `1px solid ${brand.line}`, boxShadow: shadows.soft, backgroundImage: 'none' } } },
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' }, rounded: { borderRadius: radius.lg } } },
     MuiTextField: { defaultProps: { variant: 'outlined', size: 'medium', fullWidth: true } },
     MuiOutlinedInput: {
       styleOverrides: {
-        root: { borderRadius: radius.sm + 2, background: '#fff', '& fieldset': { borderColor: '#D3DCE8' }, '&:hover fieldset': { borderColor: brand.sky }, '&.Mui-focused': { boxShadow: `0 0 0 4px ${brand.sky}33` } },
+        root: { borderRadius: radius.sm + 2, background: brand.paper, '& fieldset': { borderColor: brand.lineStrong }, '&:hover fieldset': { borderColor: brand.sky }, '&.Mui-focused': { boxShadow: `0 0 0 4px ${brand.sky}33` } },
         input: { paddingBlock: 14 },
       },
     },
     MuiChip: { styleOverrides: { root: { borderRadius: radius.pill, fontWeight: 600 } } },
     MuiDialog: { styleOverrides: { paper: { borderRadius: radius.lg } } },
     MuiDrawer: { styleOverrides: { paper: { borderTopLeftRadius: 0 } } },
-    MuiTableCell: { styleOverrides: { head: { fontWeight: 700, color: brand.muted, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.06em', background: '#F1F5FA' } } },
+    MuiTableCell: { styleOverrides: { head: { fontWeight: 700, color: brand.muted, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.06em', background: brand.surfaceMuted } } },
     MuiTooltip: { defaultProps: { arrow: true } },
   },
 };

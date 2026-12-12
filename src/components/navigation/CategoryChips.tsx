@@ -38,7 +38,6 @@ export default function CategoryChips({ items, activeSlug = '', onSelect, label 
   const chip = (key: string, text: string, slug: string) => {
     const active = slug === activeSlug;
     const common = {
-      key,
       label: text,
       clickable: true,
       color: active ? ('primary' as const) : ('default' as const),
@@ -46,11 +45,11 @@ export default function CategoryChips({ items, activeSlug = '', onSelect, label 
       'aria-pressed': onSelect ? active : undefined,
       'aria-current': !onSelect && active ? ('page' as const) : undefined,
       ref: (el: HTMLElement | null) => { if (active) activeRef.current = el; },
-      sx: { height: 40, px: 0.75, flexShrink: 0, fontSize: '0.9rem', bgcolor: active ? undefined : '#fff', borderColor: active ? undefined : brand.line },
+      sx: { height: 44, px: 0.75, flexShrink: 0, fontSize: '0.9rem', bgcolor: active ? undefined : 'background.paper', borderColor: active ? undefined : brand.line },
     };
     return onSelect
-      ? <Chip {...common} onClick={() => onSelect(slug)} />
-      : <Chip {...common} component={Link} href={slug ? `/products?category=${slug}` : '/products'} />;
+      ? <Chip key={key} {...common} onClick={() => onSelect(slug)} />
+      : <Chip key={key} {...common} component={Link} href={slug ? `/products?category=${slug}` : '/products'} />;
   };
 
   return (
@@ -65,7 +64,7 @@ export default function CategoryChips({ items, activeSlug = '', onSelect, label 
       }}
     >
       {!list && isLoading
-        ? [70, 110, 90, 100, 120].map((w, i) => <Skeleton key={i} variant="rounded" width={w} height={40} sx={{ borderRadius: 99, flexShrink: 0 }} />)
+        ? [70, 110, 90, 100, 120].map((w, i) => <Skeleton key={i} variant="rounded" width={w} height={44} sx={{ borderRadius: 99, flexShrink: 0 }} />)
         : list && [chip('all', 'All', ''), ...list.map((c) => chip(c.slug, c.name, c.slug))]}
     </Box>
   );

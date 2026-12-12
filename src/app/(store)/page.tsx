@@ -163,7 +163,7 @@ export default async function HomePage() {
 
       <Container maxWidth="lg" sx={{ mt: { xs: 6, md: 10 } }}>
         <Reveal>
-          <Box sx={{ display: 'grid', gap: { xs: 3, md: 6 }, gridTemplateColumns: { xs: '1fr', md: '0.8fr 1.2fr' }, alignItems: 'center', bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 7, p: { xs: 3, md: 6 }, boxShadow: shadows.soft }}>
+          <Box sx={{ display: 'grid', gap: { xs: 3, md: 6 }, gridTemplateColumns: { xs: '1fr', md: '0.8fr 1.2fr' }, alignItems: 'center', bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 7, p: { xs: 3, md: 6 }, boxShadow: shadows.soft }}>
             <Box sx={{ display: 'grid', placeItems: 'center', bgcolor: brand.canvas, borderRadius: 5, py: 4 }}>
               <Image src="/images/logo-full.png" alt="Venira Chemtrade logo" width={200} height={258} sizes="200px" style={{ width: 170, height: 'auto' }} />
             </Box>
@@ -189,7 +189,7 @@ export default async function HomePage() {
             <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' } }}>
               {home.reviews.slice(0, 3).map((r) => (
                 <StaggerItem key={r.id}>
-                  <Box sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 5, p: 3, height: '100%', boxShadow: shadows.soft }}>
+                  <Box sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 5, p: 3, height: '100%', boxShadow: shadows.soft }}>
                     <Rating value={r.rating} readOnly size="small" />
                     {r.title && <Typography sx={{ fontWeight: 700, mt: 1 }}>{r.title}</Typography>}
                     <Typography color="text.secondary" sx={{ mt: 0.5 }}>{r.body}</Typography>

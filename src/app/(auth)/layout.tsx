@@ -26,8 +26,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinejoin="round" />
         </Box>
         <Box sx={{ position: 'relative', maxWidth: 440 }}>
-          <Box sx={{ bgcolor: '#fff', borderRadius: 4, p: 1.5, display: 'inline-block', boxShadow: '0 12px 40px rgba(0,0,0,.25)' }}>
-            <Link href="/" aria-label="Venira Chemtrade home"><LogoFull height={110} priority /></Link>
+          <Box sx={{ bgcolor: 'background.paper', borderRadius: 4, p: 1.5, display: 'inline-block', boxShadow: '0 12px 40px rgba(0,0,0,.25)' }}>
+            <Link href="/" aria-label="Venira Chemtrade home" style={{ display: 'inline-block', lineHeight: 0 }}><LogoFull height={110} priority /></Link>
           </Box>
           <Typography variant="h2" component="p" sx={{ color: '#fff', mt: 4, fontSize: '2.3rem' }}>The power behind the beauty products</Typography>
           <Box sx={{ mt: 4, display: 'grid', gap: 2 }}>
@@ -45,11 +45,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <Box sx={{ display: 'grid', placeItems: 'center', p: 2 }}>
         <Box sx={{ width: '100%', maxWidth: 440, py: 3 }}>
           <Box sx={{ textAlign: 'center', mb: 3, display: { md: 'none' } }}>
-            <Link href="/" aria-label="Venira Chemtrade home"><LogoFull height={110} priority /></Link>
+            <Link href="/" aria-label="Venira Chemtrade home" style={{ display: 'inline-block', lineHeight: 0 }}><LogoFull height={110} priority /></Link>
           </Box>
-          <Box sx={{ position: 'relative', overflow: 'hidden', bgcolor: '#fff', borderRadius: 6, border: `1px solid ${brand.line}`, boxShadow: shadows.lift, p: { xs: 3, sm: 4 }, '&::before': { content: '""', position: 'absolute', top: 0, left: 0, right: 0, height: 4, background: `linear-gradient(90deg, ${brand.sky}, ${brand.green})` } }}>{children}</Box>
+          <Box sx={{ position: 'relative', overflow: 'hidden', bgcolor: 'background.paper', borderRadius: 6, border: `1px solid ${brand.line}`, boxShadow: shadows.lift, p: { xs: 3, sm: 4 }, '&::before': { content: '""', position: 'absolute', top: 0, left: 0, right: 0, height: 4, background: `linear-gradient(90deg, ${brand.sky}, ${brand.green})` } }}>{children}</Box>
           <Typography variant="caption" color="text.secondary" sx={{ display: 'block', textAlign: 'center', mt: 2 }}>
-            <Link href="/">← Back to store</Link>
+            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 12px' }}>← Back to store</Link>
           </Typography>
         </Box>
       </Box>

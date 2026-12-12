@@ -46,7 +46,7 @@ export default function AccountShell({ title, children }: { title: string; child
   };
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 2.5, md: 5 } }}>
-      <Box sx={{ mb: 3, display: 'flex', alignItems: 'center', gap: 2, p: { xs: 2, md: 3 }, borderRadius: 5, border: `1px solid ${brand.line}`, boxShadow: shadows.soft, background: `radial-gradient(500px 200px at 100% 0%, ${brand.skyLight}, transparent 70%), radial-gradient(400px 200px at 0% 100%, ${brand.greenLight}, transparent 70%), #fff` }}>
+      <Box sx={{ mb: 3, display: 'flex', alignItems: 'center', gap: 2, p: { xs: 2, md: 3 }, borderRadius: 5, border: `1px solid ${brand.line}`, boxShadow: shadows.soft, background: `radial-gradient(500px 200px at 100% 0%, ${brand.skyLight}, transparent 70%), radial-gradient(400px 200px at 0% 100%, ${brand.greenLight}, transparent 70%), ${brand.paper}` }}>
         <Avatar sx={{ width: { xs: 52, md: 64 }, height: { xs: 52, md: 64 }, fontSize: '1.5rem', fontWeight: 700, background: `linear-gradient(135deg, ${brand.navy}, ${brand.sky})`, boxShadow: '0 6px 16px rgba(43,82,144,.3)' }}>{user?.name?.[0]?.toUpperCase() ?? <PersonOutlineIcon />}</Avatar>
         <Box sx={{ minWidth: 0 }}>
           <Typography variant="overline" color="info.main">My account</Typography>

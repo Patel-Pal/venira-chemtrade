@@ -50,9 +50,9 @@ const accordion = (title: string, body: ReactNode) => (
 );
 
 const linkList = (links: FooterLink[]) => (
-  <Stack spacing={0.25}>
+  <Stack spacing={0}>
     {links.map((l) => (
-      <Typography key={l.href} component={Link} href={l.href} variant="body2" sx={{ color: 'rgba(255,255,255,.8)', textDecoration: 'none', py: 0.75 }}>{l.label}</Typography>
+      <Typography key={l.href} component={Link} href={l.href} variant="body2" sx={{ color: 'rgba(255,255,255,.8)', textDecoration: 'none', display: 'flex', alignItems: 'center', minHeight: 44 }}>{l.label}</Typography>
     ))}
   </Stack>
 );
@@ -72,7 +72,7 @@ export default function Footer({ settings }: { settings: StoreSettings }) {
         {/* Mobile: compact, FAQ-style collapsible footer */}
         <Box sx={{ display: { xs: 'block', sm: 'none' } }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
-            <Box sx={{ bgcolor: '#fff', borderRadius: 2.5, p: 0.75, display: 'inline-flex', flexShrink: 0 }}>
+            <Box sx={{ bgcolor: brand.paper, borderRadius: 2.5, p: 0.75, display: 'inline-flex', flexShrink: 0 }}>
               <LogoFull height={44} />
             </Box>
             <Typography variant="caption" sx={{ color: 'rgba(255,255,255,.75)' }}>{tagline}</Typography>
@@ -83,13 +83,13 @@ export default function Footer({ settings }: { settings: StoreSettings }) {
             {accordion('Contact', (
               <Stack spacing={0.75}>
                 {settings.address && <Typography variant="body2" sx={{ color: 'rgba(255,255,255,.75)' }}>{settings.address}</Typography>}
-                {settings.contactPhone && <Typography variant="body2" component="a" href={`tel:${settings.contactPhone.replace(/\s/g, '')}`} sx={{ color: '#fff', textDecoration: 'none', py: 0.5 }}>{settings.contactPhone}</Typography>}
+                {settings.contactPhone && <Typography variant="body2" component="a" href={`tel:${settings.contactPhone.replace(/\s/g, '')}`} sx={{ color: '#fff', textDecoration: 'none', display: 'flex', alignItems: 'center', minHeight: 44 }}>{settings.contactPhone}</Typography>}
                 {waHref && (
-                  <Typography variant="body2" component="a" href={waHref} target="_blank" rel="noopener noreferrer" sx={{ color: '#fff', display: 'inline-flex', alignItems: 'center', gap: 0.75, textDecoration: 'none', py: 0.5 }}>
+                  <Typography variant="body2" component="a" href={waHref} target="_blank" rel="noopener noreferrer" sx={{ color: '#fff', display: 'flex', alignItems: 'center', gap: 0.75, textDecoration: 'none', minHeight: 44 }}>
                     <WhatsAppIcon fontSize="small" /> Chat on WhatsApp
                   </Typography>
                 )}
-                {settings.contactEmail && <Typography variant="body2" component="a" href={`mailto:${settings.contactEmail}`} sx={{ color: '#fff', textDecoration: 'none', py: 0.5 }}>{settings.contactEmail}</Typography>}
+                {settings.contactEmail && <Typography variant="body2" component="a" href={`mailto:${settings.contactEmail}`} sx={{ color: '#fff', textDecoration: 'none', display: 'flex', alignItems: 'center', minHeight: 44 }}>{settings.contactEmail}</Typography>}
               </Stack>
             ))}
             {(showNewsletter || socials.length > 0) && accordion('Stay in the loop', (
@@ -98,7 +98,7 @@ export default function Footer({ settings }: { settings: StoreSettings }) {
                 {socials.length > 0 && (
                   <Stack direction="row" spacing={1} sx={{ mt: 1.5 }} flexWrap="wrap" useFlexGap>
                     {socials.map(([k, v]) => (
-                      <Typography key={k} component="a" href={v as string} target="_blank" rel="noopener noreferrer" variant="caption" sx={{ color: '#fff', textTransform: 'capitalize', textDecoration: 'none', px: 1.5, py: 0.5, borderRadius: 99, border: '1px solid rgba(255,255,255,.28)' }}>{k}</Typography>
+                      <Typography key={k} component="a" href={v as string} target="_blank" rel="noopener noreferrer" variant="caption" sx={{ color: '#fff', textTransform: 'capitalize', textDecoration: 'none', px: 1.75, minHeight: 44, display: 'inline-flex', alignItems: 'center', borderRadius: 99, border: '1px solid rgba(255,255,255,.28)' }}>{k}</Typography>
                     ))}
                   </Stack>
                 )}
@@ -110,7 +110,7 @@ export default function Footer({ settings }: { settings: StoreSettings }) {
         {/* Tablet / desktop */}
         <Box sx={{ display: { xs: 'none', sm: 'grid' }, gap: 6, gridTemplateColumns: { sm: '1fr 1fr', md: '1.4fr 1fr 1fr 1.3fr' } }}>
           <Box>
-            <Box sx={{ bgcolor: '#fff', borderRadius: 4, p: 1.5, display: 'inline-block' }}>
+            <Box sx={{ bgcolor: brand.paper, borderRadius: 4, p: 1.5, display: 'inline-block' }}>
               <LogoFull height={132} />
             </Box>
             <Typography variant="body2" sx={{ color: 'rgba(255,255,255,.7)', mt: 2, maxWidth: 300 }}>{tagline}</Typography>
@@ -151,7 +151,7 @@ export default function Footer({ settings }: { settings: StoreSettings }) {
           </Typography>
           <Stack direction="row" spacing={{ xs: 1.75, sm: 2.5 }} flexWrap="wrap" useFlexGap>
             {[['Shipping', '/shipping-policy'], ['Returns & refunds', '/return-refund-policy'], ['Privacy', '/privacy-policy'], ['Terms', '/terms-and-conditions']].map(([l, h]) => (
-              <Typography key={h} component={Link} href={h} variant="caption" sx={{ color: 'rgba(255,255,255,.75)', textDecoration: 'none', '&:hover': { color: '#fff' }, py: 0.5 }}>{l}</Typography>
+              <Typography key={h} component={Link} href={h} variant="caption" sx={{ color: 'rgba(255,255,255,.75)', textDecoration: 'none', '&:hover': { color: '#fff' }, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: { xs: 44, sm: 0 }, minHeight: { xs: 44, sm: 'auto' }, py: { sm: 0.5 } }}>{l}</Typography>
             ))}
           </Stack>
         </Box>

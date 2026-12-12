@@ -117,7 +117,7 @@ export default function ProductDetailView({ product, related, reviewsEnabled }: 
           </Box>
           {product.shortDescription && <Typography sx={{ mt: 2 }} color="text.secondary">{product.shortDescription}</Typography>}
 
-          <Box sx={{ mt: 3, p: 2.5, borderRadius: 4, border: `1px solid ${brand.line}`, background: `linear-gradient(135deg, ${brand.skyLight}88, #fff 60%)` }}>
+          <Box sx={{ mt: 3, p: 2.5, borderRadius: 4, border: `1px solid ${brand.line}`, background: `linear-gradient(135deg, ${brand.skyLight}88, ${brand.paper} 60%)` }}>
             {variant ? <Price minPaise={variant.pricePaise} comparePaise={variant.compareAtPricePaise} onRequest={variant.pricePaise === null} size="lg" /> : <Price minPaise={null} onRequest />}
             {variant && variant.pricePaise !== null && variant.compareAtPricePaise && variant.compareAtPricePaise > variant.pricePaise && (
               <Chip size="small" color="secondary" label={`Save ${formatPaise(variant.compareAtPricePaise - variant.pricePaise)}`} sx={{ mt: 1 }} />

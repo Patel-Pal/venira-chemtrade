@@ -34,7 +34,7 @@ function Line({ line }: { line: CartLineDTO }) {
   const { setQuantity, remove } = useCartStore();
   const unpurchasable = line.issue === 'unavailable' || line.issue === 'out_of_stock' || line.issue === 'price_on_request';
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: '84px 1fr', gap: 2, p: 2, bgcolor: '#fff', border: `1px solid ${line.issue ? '#f3b8b8' : brand.line}`, borderRadius: 5, boxShadow: shadows.soft, transition: 'box-shadow .25s, border-color .25s', '&:hover': { boxShadow: shadows.lift, borderColor: line.issue ? '#f3b8b8' : `${brand.sky}88` } }}>
+    <Box sx={{ display: 'grid', gridTemplateColumns: '84px 1fr', gap: 2, p: 2, bgcolor: 'background.paper', border: `1px solid ${line.issue ? '#f3b8b8' : brand.line}`, borderRadius: 5, boxShadow: shadows.soft, transition: 'box-shadow .25s, border-color .25s', '&:hover': { boxShadow: shadows.lift, borderColor: line.issue ? '#f3b8b8' : `${brand.sky}88` } }}>
       <Box component={Link} href={`/products/${line.slug}`} sx={{ position: 'relative', width: 84, height: 84, borderRadius: 3, overflow: 'hidden', bgcolor: brand.canvas, border: `1px solid ${brand.line}`, display: 'grid', placeItems: 'center' }}>
         {line.imageUrl ? <Image src={optimizedImage(line.imageUrl, 200) ?? line.imageUrl} alt={line.name} fill sizes="84px" style={{ objectFit: 'cover' }} /> : <Image src="/images/logo-mark.png" alt="" width={42} height={38} style={{ opacity: 0.4, height: 'auto' }} />}
       </Box>
@@ -98,7 +98,7 @@ export default function CartView() {
         {cart.lines.map((l) => <Line key={l.variantId} line={l} />)}
       </Box>
       <Box sx={{ position: { md: 'sticky' }, top: { md: 100 }, display: 'grid', gap: 2 }}>
-        <Box sx={{ bgcolor: '#fff', border: `1px dashed ${brand.sky}`, borderRadius: 5, p: 2.5, background: `linear-gradient(135deg, ${brand.skyLight}66, #fff 70%)` }}>
+        <Box sx={{ bgcolor: 'background.paper', border: `1px dashed ${brand.sky}`, borderRadius: 5, p: 2.5, background: `linear-gradient(135deg, ${brand.skyLight}66, #fff 70%)` }}>
           <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 700, color: 'text.primary' }}>Have a coupon?</Typography>
           <CouponBox />
           {cart.couponError && <Alert severity="warning" sx={{ mt: 1.5 }}>{cart.couponError}</Alert>}

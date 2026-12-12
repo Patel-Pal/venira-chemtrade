@@ -35,7 +35,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
     <Container maxWidth="md" sx={{ py: { xs: 3, md: 7 } }}>
       {faqJson && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJson).replace(/</g, '\\u003c') }} />}
       <Reveal>
-        <Box sx={{ position: 'relative', overflow: 'hidden', mb: 4, p: { xs: 3, md: 5 }, borderRadius: 6, border: `1px solid ${brand.line}`, boxShadow: shadows.soft, background: `radial-gradient(600px 260px at 100% 0%, ${brand.skyLight}, transparent 70%), radial-gradient(500px 260px at 0% 100%, ${brand.greenLight}, transparent 70%), #fff` }}>
+        <Box sx={{ position: 'relative', overflow: 'hidden', mb: 4, p: { xs: 3, md: 5 }, borderRadius: 6, border: `1px solid ${brand.line}`, boxShadow: shadows.soft, background: `radial-gradient(600px 260px at 100% 0%, ${brand.skyLight}, transparent 70%), radial-gradient(500px 260px at 0% 100%, ${brand.greenLight}, transparent 70%), ${brand.paper}` }}>
           <Box aria-hidden component="svg" viewBox="0 0 100 100" sx={{ position: 'absolute', right: -20, top: -30, width: 220, height: 220, opacity: 0.1, color: brand.navy }}>
             <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
             <polygon points="50,24 74,38 74,66 50,80 26,66 26,38" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />

@@ -29,7 +29,7 @@ import { useCan } from '@/hooks/useCan';
 import { useUiStore } from '@/stores/ui.store';
 import { ConfirmDialog, DataTable, PageHeader, Panel, dateTime, money, type Column } from './ui';
 import { ErrorNote, StatusChip } from '@/components/common/ui';
-import { brand } from '@/theme/tokens';
+import { brand, tones } from '@/theme/tokens';
 import DashboardView from './DashboardView';
 import { ShippingAdmin, TaxAdmin } from './ResourceAdmins';
 
@@ -135,7 +135,7 @@ export function InventoryAdmin() {
     { key: 'createdAt', label: 'When', primary: true, render: (t) => dateTime(t.createdAt) },
     { key: 'sku', label: 'SKU' },
     { key: 'type', label: 'Type', render: (t) => <Chip size="small" label={t.type} /> },
-    { key: 'quantityDelta', label: 'Change', align: 'right', render: (t) => <b style={{ color: t.quantityDelta < 0 ? '#9B1C1C' : '#1E6B35' }}>{t.quantityDelta > 0 ? `+${t.quantityDelta}` : t.quantityDelta}</b> },
+    { key: 'quantityDelta', label: 'Change', align: 'right', render: (t) => <b style={{ color: t.quantityDelta < 0 ? tones.danger.fg : tones.success.fg }}>{t.quantityDelta > 0 ? `+${t.quantityDelta}` : t.quantityDelta}</b> },
     { key: 'reason', label: 'Reason / ref', hideOnMobile: true, render: (t) => t.reason ?? t.reference ?? '—' },
   ];
 

@@ -12,7 +12,7 @@ import RemoveIcon from '@mui/icons-material/Remove';
 import AddIcon from '@mui/icons-material/Add';
 import Link from 'next/link';
 import { formatPaise } from '@/utils/money';
-import { brand } from '@/theme/tokens';
+import { brand, tones } from '@/theme/tokens';
 
 export function Price({ minPaise, maxPaise, comparePaise, onRequest, size = 'md' }: { minPaise: number | null; maxPaise?: number | null; comparePaise?: number | null; onRequest?: boolean; size?: 'sm' | 'md' | 'lg' }) {
   const fs = size === 'lg' ? '1.75rem' : size === 'sm' ? '0.95rem' : '1.1rem';
@@ -49,7 +49,7 @@ export function Stars({ value, count, size = 'small' }: { value: number; count?:
 export function QuantityStepper({ value, onChange, min = 1, max = 10_000, size = 'md' }: { value: number; onChange: (n: number) => void; min?: number; max?: number; size?: 'sm' | 'md' }) {
   const dim = size === 'sm' ? 36 : 44;
   return (
-    <Box sx={{ display: 'inline-flex', alignItems: 'center', border: `1px solid ${brand.line}`, borderRadius: 3, bgcolor: '#fff' }} role="group" aria-label="Quantity">
+    <Box sx={{ display: 'inline-flex', alignItems: 'center', border: `1px solid ${brand.line}`, borderRadius: 3, bgcolor: 'background.paper' }} role="group" aria-label="Quantity">
       <IconButton aria-label="Decrease quantity" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} sx={{ width: dim, height: dim, minWidth: 0, minHeight: 0 }}>
         <RemoveIcon fontSize="small" />
       </IconButton>
@@ -85,7 +85,7 @@ export function SectionHeader({ eyebrow, title, subtitle, action }: { eyebrow?: 
 
 export function PageTitle({ title, subtitle, icon }: { title: string; subtitle?: string; icon?: ReactNode }) {
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: { xs: 3, md: 4 }, p: { xs: 2, md: 3 }, borderRadius: 5, border: `1px solid ${brand.line}`, background: `radial-gradient(500px 200px at 100% 0%, ${brand.skyLight}, transparent 70%), radial-gradient(400px 200px at 0% 100%, ${brand.greenLight}, transparent 70%), #fff` }}>
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: { xs: 3, md: 4 }, p: { xs: 2, md: 3 }, borderRadius: 5, border: `1px solid ${brand.line}`, background: `radial-gradient(500px 200px at 100% 0%, ${brand.skyLight}, transparent 70%), radial-gradient(400px 200px at 0% 100%, ${brand.greenLight}, transparent 70%), ${brand.paper}` }}>
       {icon && <Box aria-hidden sx={{ flexShrink: 0, width: 52, height: 52, borderRadius: 3.5, display: 'grid', placeItems: 'center', color: '#fff', background: `linear-gradient(135deg, ${brand.navy}, ${brand.sky})`, boxShadow: '0 6px 16px rgba(43,82,144,.28)' }}>{icon}</Box>}
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="h2" component="h1" sx={{ fontSize: { xs: '1.6rem', md: '2.2rem' }, color: 'primary.dark' }}>{title}</Typography>
@@ -130,16 +130,16 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   );
 }
 
-const STATUS_COLORS: Record<string, { bg: string; fg: string }> = {
-  published: { bg: '#E6F4EA', fg: '#1E6B35' }, active: { bg: '#E6F4EA', fg: '#1E6B35' }, paid: { bg: '#E6F4EA', fg: '#1E6B35' }, captured: { bg: '#E6F4EA', fg: '#1E6B35' },
-  delivered: { bg: '#E6F4EA', fg: '#1E6B35' }, approved: { bg: '#E6F4EA', fg: '#1E6B35' }, processed: { bg: '#E6F4EA', fg: '#1E6B35' }, ok: { bg: '#E6F4EA', fg: '#1E6B35' },
-  draft: { bg: '#EEF1F6', fg: '#4A5A72' }, created: { bg: '#EEF1F6', fg: '#4A5A72' }, pending: { bg: '#FFF4DB', fg: '#8A5A00' }, payment_pending: { bg: '#FFF4DB', fg: '#8A5A00' }, unpaid: { bg: '#FFF4DB', fg: '#8A5A00' },
-  low: { bg: '#FFF4DB', fg: '#8A5A00' }, confirmed: { bg: '#E3F2F8', fg: '#1B5F7A' }, processing: { bg: '#E3F2F8', fg: '#1B5F7A' }, packed: { bg: '#E3F2F8', fg: '#1B5F7A' },
-  shipped: { bg: '#E6ECF9', fg: '#2B4C9A' }, out_for_delivery: { bg: '#E6ECF9', fg: '#2B4C9A' }, authorized: { bg: '#E6ECF9', fg: '#2B4C9A' },
-  cancelled: { bg: '#FDE8E8', fg: '#9B1C1C' }, failed: { bg: '#FDE8E8', fg: '#9B1C1C' }, rejected: { bg: '#FDE8E8', fg: '#9B1C1C' }, blocked: { bg: '#FDE8E8', fg: '#9B1C1C' }, out: { bg: '#FDE8E8', fg: '#9B1C1C' },
-  deactivated: { bg: '#FDE8E8', fg: '#9B1C1C' }, returned: { bg: '#F3E8FD', fg: '#6B21A8' }, refunded: { bg: '#F3E8FD', fg: '#6B21A8' }, partially_refunded: { bg: '#F3E8FD', fg: '#6B21A8' }, archived: { bg: '#EEF1F6', fg: '#4A5A72' },
+const STATUS_TONE: Record<string, keyof typeof tones> = {
+  ...Object.fromEntries(['published', 'active', 'paid', 'captured', 'delivered', 'approved', 'processed', 'ok'].map((s) => [s, 'success'])),
+  ...Object.fromEntries(['draft', 'created', 'archived'].map((s) => [s, 'neutral'])),
+  ...Object.fromEntries(['pending', 'payment_pending', 'unpaid', 'low'].map((s) => [s, 'warning'])),
+  ...Object.fromEntries(['confirmed', 'processing', 'packed'].map((s) => [s, 'info'])),
+  ...Object.fromEntries(['shipped', 'out_for_delivery', 'authorized'].map((s) => [s, 'progress'])),
+  ...Object.fromEntries(['cancelled', 'failed', 'rejected', 'blocked', 'out', 'deactivated'].map((s) => [s, 'danger'])),
+  ...Object.fromEntries(['returned', 'refunded', 'partially_refunded'].map((s) => [s, 'refund'])),
 };
 export function StatusChip({ status }: { status: string }) {
-  const c = STATUS_COLORS[status] ?? { bg: '#EEF1F6', fg: '#4A5A72' };
+  const c = tones[STATUS_TONE[status] ?? 'neutral'];
   return <Chip size="small" label={status.replace(/_/g, ' ')} sx={{ bgcolor: c.bg, color: c.fg, textTransform: 'capitalize', fontWeight: 700 }} />;
 }

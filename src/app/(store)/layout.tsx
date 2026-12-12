@@ -18,7 +18,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   }
   return (
     <>
-      <Box component="a" href="#main" sx={{ position: 'absolute', left: -9999, '&:focus': { left: 8, top: 8, zIndex: 3000, bgcolor: '#fff', p: 1.5, borderRadius: 2 } }}>
+      <Box component="a" href="#main" sx={{ position: 'absolute', left: -9999, '&:focus': { left: 8, top: 8, zIndex: 3000, bgcolor: 'background.paper', p: 1.5, borderRadius: 2 } }}>
         Skip to content
       </Box>
       <StoreHeader announcement={settings.announcement} />

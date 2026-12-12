@@ -17,7 +17,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import { brand, shadows } from '@/theme/tokens';
+import { brand, shadows, tones } from '@/theme/tokens';
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   return (
@@ -34,7 +34,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 
 export function Panel({ title, children, action, sx }: { title?: string; children: ReactNode; action?: ReactNode; sx?: object }) {
   return (
-    <Box sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 4, boxShadow: shadows.soft, p: { xs: 2, md: 3 }, ...sx }}>
+    <Box sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 4, boxShadow: shadows.soft, p: { xs: 2, md: 3 }, ...sx }}>
       {(title || action) && (
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, gap: 1 }}>
           {title && <Typography variant="h6" component="h2" sx={{ color: 'primary.dark', display: 'flex', alignItems: 'center', gap: 1 }}><Box component="span" aria-hidden sx={{ width: 4, height: 18, borderRadius: 2, background: `linear-gradient(180deg, ${brand.sky}, ${brand.green})` }} />{title}</Typography>}
@@ -49,7 +49,7 @@ export function Panel({ title, children, action, sx }: { title?: string; childre
 export function AccessDenied({ what = 'this section' }: { what?: string }) {
   return (
     <Box role="alert" sx={{ textAlign: 'center', py: 10, display: 'grid', gap: 1.5, justifyItems: 'center' }}>
-      <Box sx={{ width: 72, height: 72, borderRadius: '50%', bgcolor: '#FDE8E8', color: '#9B1C1C', display: 'grid', placeItems: 'center' }}><LockOutlinedIcon fontSize="large" /></Box>
+      <Box sx={{ width: 72, height: 72, borderRadius: '50%', bgcolor: tones.danger.bg, color: tones.danger.fg, display: 'grid', placeItems: 'center' }}><LockOutlinedIcon fontSize="large" /></Box>
       <Typography variant="h4" component="h1">Access denied</Typography>
       <Typography color="text.secondary" sx={{ maxWidth: 420 }}>You don&apos;t have permission to view {what}. Ask a Super Admin to update your role if you need access.</Typography>
       <Button component={Link} href="/admin" variant="contained">Back to dashboard</Button>
@@ -75,7 +75,7 @@ export function DataTable<T>({ columns, rows, getId, loading, onRowClick, page, 
   const cell = (c: Column<T>, r: T) => (c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? '—'));
   const primary = columns.find((c) => c.primary) ?? columns[0];
   return (
-    <Box sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 4, overflow: 'hidden', boxShadow: shadows.soft }}>
+    <Box sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 4, overflow: 'hidden', boxShadow: shadows.soft }}>
       <TableContainer sx={{ display: { xs: 'none', md: 'block' } }}>
         <Table size="medium" aria-label="Data table">
           <TableHead><TableRow>{columns.map((c) => <TableCell key={c.key} align={c.align}>{c.label}</TableCell>)}</TableRow></TableHead>

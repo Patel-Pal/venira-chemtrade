@@ -24,7 +24,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
   const { order, items } = d;
   const addr = order.billingAddress;
   return (
-    <Box sx={{ maxWidth: 820, mx: 'auto', p: { xs: 2, md: 5 }, bgcolor: '#fff', minHeight: '100vh', '@media print': { p: 0 } }}>
+    <Box sx={{ maxWidth: 820, mx: 'auto', p: { xs: 2, md: 5 }, bgcolor: 'background.paper', minHeight: '100vh', '@media print': { p: 0 } }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 3, flexWrap: 'wrap' }}>
         <LogoFull height={110} />
         <Box sx={{ textAlign: 'right' }}>

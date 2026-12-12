@@ -117,7 +117,7 @@ export default function AdminShell({ variant, children, permissions, isSuperAdmi
           const active = n.href === home ? pathname === home : pathname.startsWith(n.href);
           return (
             <ListItemButton key={n.href} component={Link} href={n.href} onClick={() => setOpen(false)} selected={active} aria-current={active ? 'page' : undefined}
-              sx={{ position: 'relative', borderRadius: 2.5, mb: 0.5, minHeight: 46, color: brand.muted, transition: 'all .2s', '&.Mui-selected': { bgcolor: brand.skyLight, color: brand.navy, boxShadow: '0 2px 8px rgba(43,82,144,.12)', '&::before': { content: '""', position: 'absolute', left: -6, top: 10, bottom: 10, width: 4, borderRadius: 2, background: `linear-gradient(180deg, ${brand.navy}, ${brand.sky})` }, '&:hover': { bgcolor: brand.skyLight } }, '&:hover': { bgcolor: '#fff', color: brand.navy, transform: 'translateX(2px)' } }}>
+              sx={{ position: 'relative', borderRadius: 2.5, mb: 0.5, minHeight: 46, color: brand.muted, transition: 'all .2s', '&.Mui-selected': { bgcolor: brand.skyLight, color: brand.navy, boxShadow: '0 2px 8px rgba(43,82,144,.12)', '&::before': { content: '""', position: 'absolute', left: -6, top: 10, bottom: 10, width: 4, borderRadius: 2, background: `linear-gradient(180deg, ${brand.navy}, ${brand.sky})` }, '&:hover': { bgcolor: brand.skyLight } }, '&:hover': { bgcolor: 'background.paper', color: brand.navy, transform: 'translateX(2px)' } }}>
               <ListItemIcon sx={{ color: 'inherit', minWidth: 40 }}>{n.icon}</ListItemIcon>
               <ListItemText primary={n.label} slotProps={{ primary: { fontWeight: active ? 700 : 500, fontSize: '0.92rem' } }} />
             </ListItemButton>

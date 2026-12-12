@@ -118,7 +118,7 @@ function Toaster() {
       autoHideDuration={3500}
       onClose={(_, reason) => reason !== 'clickaway' && dismiss()}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      sx={{ bottom: { xs: 88, md: 24 } }}
+      sx={{ bottom: { xs: 'calc(88px + env(safe-area-inset-bottom))', md: 24 } }}
     >
       {toast ? (
         <Alert onClose={dismiss} severity={toast.severity} variant="filled" sx={{ width: '100%', borderRadius: 3 }}>

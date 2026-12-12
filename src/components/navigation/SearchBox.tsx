@@ -101,7 +101,7 @@ export default function SearchBox({ autoFocus = false, onDone, placeholder = 'Se
               ),
             },
           }}
-          sx={{ '& .MuiOutlinedInput-root': { borderRadius: '99px 0 0 99px', bgcolor: '#fff', '& fieldset': { borderColor: '#C9D5E6', borderRightWidth: 0 }, '&:hover fieldset': { borderColor: 'info.main' }, '&.Mui-focused fieldset': { borderColor: 'primary.main', borderRightWidth: 0 } }, // Autocomplete adds 6px root padding; 4.5px here makes the whole field 44px (the 44px touch-target size).
+          sx={{ '& .MuiOutlinedInput-root': { borderRadius: '99px 0 0 99px', bgcolor: 'background.paper', '& fieldset': { borderColor: '#C9D5E6', borderRightWidth: 0 }, '&:hover fieldset': { borderColor: 'info.main' }, '&.Mui-focused fieldset': { borderColor: 'primary.main', borderRightWidth: 0 } }, // Autocomplete adds 6px root padding; 4.5px here makes the whole field 44px (the 44px touch-target size).
             '& input': { py: '4.5px !important' }, '& .MuiAutocomplete-endAdornment .MuiIconButton-root': { minWidth: 32, minHeight: 32, width: 32, height: 32 } }}
         />
       )}

@@ -7,7 +7,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { brand } from '@/theme/tokens';
+import { brand, gradientText } from '@/theme/tokens';
 import { optimizedImage } from '@/utils/image';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -39,7 +39,7 @@ export default function Hero({ eyebrow, heading, subheading, ctaLabel = 'Browse 
   const words = heading.split(' ');
 
   return (
-    <Box ref={ref} component="section" aria-labelledby="hero-title" sx={{ position: 'relative', overflow: 'hidden', background: `radial-gradient(1200px 500px at 85% -10%, ${brand.skyLight}, transparent 60%), radial-gradient(900px 500px at -10% 110%, ${brand.greenLight}, transparent 55%), #fff` }}>
+    <Box ref={ref} component="section" aria-labelledby="hero-title" sx={{ position: 'relative', overflow: 'hidden', background: `radial-gradient(1200px 500px at 85% -10%, ${brand.skyLight}, transparent 60%), radial-gradient(900px 500px at -10% 110%, ${brand.greenLight}, transparent 55%), ${brand.paper}` }}>
       <Container maxWidth="lg" sx={{ position: 'relative', pt: { xs: 3, md: 10 }, pb: { xs: 3, md: 14 }, display: 'grid', gap: { xs: 2, md: 6 }, gridTemplateColumns: { xs: '1fr', md: '1.1fr 0.9fr' }, alignItems: 'center' }}>
         <Box sx={{ position: 'relative', zIndex: 1 }}>
           {eyebrow && (
@@ -74,7 +74,7 @@ export default function Hero({ eyebrow, heading, subheading, ctaLabel = 'Browse 
               <Box sx={{ mt: { xs: 2.5, md: 6 }, display: 'flex', gap: { xs: 1.5, md: 2 }, flexWrap: 'wrap' }}>
                 {stats.map((s) => (
                   <Box key={s.label} sx={{ px: { xs: 2, md: 2.5 }, py: { xs: 1, md: 1.5 }, borderRadius: 4, bgcolor: 'rgba(255,255,255,.75)', backdropFilter: 'blur(8px)', border: `1px solid ${brand.line}`, boxShadow: '0 4px 16px rgba(16,36,63,.06)' }}>
-                    <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: '1.5rem', md: '1.9rem' }, fontWeight: 600, lineHeight: 1, background: `linear-gradient(135deg, ${brand.navy}, ${brand.sky})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{s.value}</Typography>
+                    <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: '1.5rem', md: '1.9rem' }, fontWeight: 600, lineHeight: 1, ...gradientText(`linear-gradient(135deg, ${brand.navy}, ${brand.sky})`, brand.navyDark) }}>{s.value}</Typography>
                     <Typography variant="caption" color="text.secondary">{s.label}</Typography>
                   </Box>
                 ))}
@@ -88,7 +88,7 @@ export default function Hero({ eyebrow, heading, subheading, ctaLabel = 'Browse 
         <motion.div style={{ y }} initial={reduce ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2, ease }}>
           <Box sx={{ position: 'relative', mx: 'auto', width: '100%', maxWidth: 460, aspectRatio: '1 / 1', display: 'grid', placeItems: 'center' }}>
             <Box aria-hidden sx={{ position: 'absolute', inset: '-2%', borderRadius: '50%', border: `2px dashed ${brand.sky}66` }} />
-            <Box sx={{ position: 'absolute', inset: '6%', borderRadius: '50%', background: `linear-gradient(145deg, ${brand.skyLight}, #fff 60%, ${brand.greenLight})`, boxShadow: '0 30px 80px rgba(43,82,144,.22), inset 0 0 0 8px rgba(255,255,255,.7)' }} />
+            <Box sx={{ position: 'absolute', inset: '6%', borderRadius: '50%', background: `linear-gradient(145deg, ${brand.skyLight}, ${brand.paper} 60%, ${brand.greenLight})`, boxShadow: '0 30px 80px rgba(43,82,144,.22), inset 0 0 0 8px rgba(255,255,255,.7)' }} />
             <motion.div aria-hidden style={{ position: 'absolute', top: '4%', left: '2%' }} animate={reduce ? undefined : { y: [0, -10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}>
               <Hex size={74} color={brand.sky} />
             </motion.div>
@@ -100,7 +100,7 @@ export default function Hero({ eyebrow, heading, subheading, ctaLabel = 'Browse 
                 <Image src={optimizedImage(imageUrl, 900) ?? imageUrl} alt="" fill priority sizes="(max-width:900px) 80vw, 420px" style={{ objectFit: 'cover' }} />
               </Box>
             ) : (
-              <Box sx={{ position: 'relative', width: '58%', bgcolor: '#fff', borderRadius: 5, p: '4%', boxShadow: '0 20px 60px rgba(43,82,144,.18)', lineHeight: 0 }}>
+              <Box sx={{ position: 'relative', width: '58%', bgcolor: 'background.paper', borderRadius: 5, p: '4%', boxShadow: '0 20px 60px rgba(43,82,144,.18)', lineHeight: 0 }}>
                 <Image src="/images/logo-full.png" alt="Venira Chemtrade - Trusted Chemical Trading Partner" width={264} height={340} priority sizes="(max-width:900px) 60vw, 280px" style={{ width: '100%', height: 'auto' }} />
               </Box>
             )}

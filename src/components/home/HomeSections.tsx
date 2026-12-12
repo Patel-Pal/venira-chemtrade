@@ -27,7 +27,7 @@ export function TrustStrip({ flush = false }: { flush?: boolean }) {
   return (
     <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, mt: flush ? 3 : { xs: -3, md: -5 } }}>
       <Reveal>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, minmax(0,1fr))', md: 'repeat(4, minmax(0,1fr))' }, bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 5, boxShadow: shadows.lift, overflow: 'hidden' }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, minmax(0,1fr))', md: 'repeat(4, minmax(0,1fr))' }, bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 5, boxShadow: shadows.lift, overflow: 'hidden' }}>
           {trust.map((t, i) => (
             <Box key={t.title} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: { xs: 1.75, md: 2.5 }, borderLeft: { md: i ? `1px solid ${brand.line}` : 'none' }, borderTop: { xs: i > 1 ? `1px solid ${brand.line}` : 'none', md: 'none' }, ...(i % 2 === 1 ? { borderLeft: { xs: `1px solid ${brand.line}`, md: `1px solid ${brand.line}` } } : {}) }}>
               <Box sx={{ flexShrink: 0, width: 44, height: 44, borderRadius: 3, display: 'grid', placeItems: 'center', color: '#fff', background: `linear-gradient(135deg, ${brand.navy}, ${brand.sky})` }}>{t.icon}</Box>
@@ -64,7 +64,7 @@ export function HowItWorks() {
           <Box sx={{ position: 'relative', display: 'grid', gap: { xs: 2.5, md: 4 }, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' } }}>
             {steps.map((s, i) => (
               <StaggerItem key={s.title}>
-                <Box sx={{ position: 'relative', height: '100%', bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 6, p: { xs: 3, md: 4 }, boxShadow: shadows.soft, transition: 'transform .25s, box-shadow .25s', '&:hover': { transform: 'translateY(-4px)', boxShadow: shadows.lift } }}>
+                <Box sx={{ position: 'relative', height: '100%', bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 6, p: { xs: 3, md: 4 }, boxShadow: shadows.soft, transition: 'transform .25s, box-shadow .25s', '&:hover': { transform: 'translateY(-4px)', boxShadow: shadows.lift } }}>
                   <Typography aria-hidden sx={{ position: 'absolute', top: 10, right: 20, fontFamily: 'var(--font-display)', fontSize: '4rem', fontWeight: 700, lineHeight: 1, color: brand.skyLight }}>{i + 1}</Typography>
                   <Box sx={{ width: 56, height: 56, borderRadius: '50%', display: 'grid', placeItems: 'center', color: brand.greenDark, bgcolor: brand.greenLight, border: `1px solid ${brand.green}55`, mb: 2 }}>{s.icon}</Box>
                   <Typography variant="h5" component="h3" sx={{ position: 'relative' }}>{s.title}</Typography>

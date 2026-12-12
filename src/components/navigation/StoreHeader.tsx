@@ -97,7 +97,7 @@ export default function StoreHeader({ announcement }: { announcement?: string })
     <>
       <AnnouncementBar text={announcement} />
       <AppBar position="sticky" color="inherit" elevation={0} sx={{ bgcolor: 'rgba(255,255,255,0.86)', backdropFilter: 'saturate(180%) blur(16px)', borderBottom: `1px solid ${brand.line}`, boxShadow: '0 6px 24px rgba(16,36,63,0.05)', '&::after': { content: '""', position: 'absolute', left: 0, right: 0, bottom: -1, height: 2, background: `linear-gradient(90deg, ${brand.sky}, ${brand.green} 60%, transparent)`, opacity: 0.7 } }}>
-        <Toolbar sx={{ gap: { xs: 0.5, md: 3 }, minHeight: { xs: 56, md: 76 }, maxWidth: 1280, width: '100%', mx: 'auto', px: { xs: 1, md: 3 } }}>
+        <Toolbar sx={{ gap: { xs: 0.5, md: 1.5, lg: 3 }, minHeight: { xs: 56, md: 76 }, maxWidth: 1280, width: '100%', mx: 'auto', px: { xs: 1, md: 3 } }}>
           <IconButton aria-label="Open menu" onClick={() => setMenuOpen(true)} sx={{ display: { md: 'none' } }}>
             <MenuIcon />
           </IconButton>
@@ -112,7 +112,7 @@ export default function StoreHeader({ announcement }: { announcement?: string })
               );
             })}
           </Box>
-          <Box sx={{ flex: 1, maxWidth: 440, ml: 'auto', display: { xs: 'none', md: 'block' } }}>
+          <Box sx={{ flex: '1 1 0', minWidth: 0, maxWidth: 440, ml: 'auto', display: { xs: 'none', md: 'block' } }}>
             <SearchBox />
           </Box>
           <Box sx={{ ml: { xs: 'auto', md: 0 }, display: 'flex', alignItems: 'center' }}>

@@ -186,7 +186,7 @@ export default function ProductListing({ title = 'All ingredients', initialParam
 
   return (
     <Box sx={{ display: 'grid', gap: { md: 4 }, gridTemplateColumns: { xs: '1fr', md: '260px 1fr' }, alignItems: 'start' }}>
-      <Box sx={{ display: { xs: 'none', md: 'block' }, position: 'sticky', top: 100, bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 5, p: 2.5, boxShadow: shadows.soft, maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
+      <Box sx={{ display: { xs: 'none', md: 'block' }, position: 'sticky', top: 100, bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 5, p: 2.5, boxShadow: shadows.soft, maxHeight: 'calc(100vh - 120px)', overflowY: 'auto' }}>
         <FilterPanel view={f} />
       </Box>
 
@@ -195,16 +195,16 @@ export default function ProductListing({ title = 'All ingredients', initialParam
         <Box sx={{ display: { xs: 'block', md: 'none' }, mb: 1.5 }}>
           <CategoryChips activeSlug={f.category} onSelect={(slug) => f.set({ category: slug })} />
         </Box>
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1.5, mb: 2.5, flexWrap: 'wrap', p: { xs: 2, md: 3 }, borderRadius: 5, border: `1px solid ${brand.line}`, background: `radial-gradient(500px 200px at 100% 0%, ${brand.skyLight}, transparent 70%), radial-gradient(400px 200px at 0% 100%, ${brand.greenLight}, transparent 70%), #fff`, boxShadow: shadows.soft }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1.5, mb: 2.5, flexWrap: 'wrap', p: { xs: 2, md: 3 }, borderRadius: 5, border: `1px solid ${brand.line}`, background: `radial-gradient(500px 200px at 100% 0%, ${brand.skyLight}, transparent 70%), radial-gradient(400px 200px at 0% 100%, ${brand.greenLight}, transparent 70%), ${brand.paper}`, boxShadow: shadows.soft }}>
           <Box>
             <Typography variant="h2" component="h1" sx={{ fontSize: { xs: '1.6rem', md: '2.2rem' }, color: 'primary.dark' }}>{activeCategory?.name ?? (f.q ? `Results for "${f.q}"` : title)}</Typography>
-            <Chip size="small" label={data ? `${data.total} ${data.total === 1 ? 'item' : 'items'}` : 'Loading…'} aria-live="polite" sx={{ mt: 0.75, bgcolor: '#fff', border: `1px solid ${brand.line}`, color: 'text.secondary' }} />
+            <Chip size="small" label={data ? `${data.total} ${data.total === 1 ? 'item' : 'items'}` : 'Loading…'} aria-live="polite" sx={{ mt: 0.75, bgcolor: 'background.paper', border: `1px solid ${brand.line}`, color: 'text.secondary' }} />
           </Box>
-          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap', width: { xs: '100%', sm: 'auto' } }}>
             <Badge badgeContent={activeCount} color="primary">
               <Button variant="outlined" startIcon={<TuneIcon />} onClick={() => setFilterOpen(true)} sx={{ display: { md: 'none' } }}>Filters</Button>
             </Badge>
-            <TextField select size="small" label="Sort by" value={f.sort} onChange={(e) => f.set({ sort: e.target.value as SortKey })} sx={{ minWidth: 190 }}>
+            <TextField select size="small" label="Sort by" value={f.sort} onChange={(e) => f.set({ sort: e.target.value as SortKey })} sx={{ minWidth: { xs: 0, sm: 190 }, flex: { xs: '1 1 140px', sm: '0 0 auto' } }}>
               {SORTS.map((s) => <MenuItem key={s.value} value={s.value}>{s.label}</MenuItem>)}
             </TextField>
           </Box>

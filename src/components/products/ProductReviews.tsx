@@ -69,7 +69,7 @@ export default function ProductReviews({ slug }: { slug: string }) {
       </Box>
       <Box sx={{ display: 'grid', gap: 2, alignContent: 'start' }}>
         {data?.items.map((r) => (
-          <Box key={r.id} sx={{ p: 2.5, bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 4 }}>
+          <Box key={r.id} sx={{ p: 2.5, bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 4 }}>
             <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
               <Rating value={r.rating} readOnly size="small" />
               {r.verifiedPurchase && <Chip size="small" label="Verified purchase" color="success" variant="outlined" />}

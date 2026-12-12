@@ -41,7 +41,7 @@ const RevenueChart = dynamic(() => import('./Charts').then((m) => m.RevenueChart
 
 function Kpi({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <Box sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 4, p: 2.25, boxShadow: shadows.soft, borderTop: `3px solid ${brand.navy}` }}>
+    <Box sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 4, p: 2.25, boxShadow: shadows.soft, borderTop: `3px solid ${brand.navy}` }}>
       <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>{label}</Typography>
       <Typography sx={{ fontSize: '1.6rem', fontWeight: 800, mt: 0.25 }}>{value}</Typography>
       {hint && <Typography variant="caption" color="text.secondary">{hint}</Typography>}
@@ -247,7 +247,7 @@ export function PermissionsMatrix() {
   return (
     <Box>
       <PageHeader title="Permissions" subtitle="Which roles hold which permissions. Edit assignments from the Roles page." />
-      <TableContainer sx={{ bgcolor: '#fff', border: `1px solid ${brand.line}`, borderRadius: 4, maxHeight: '70vh' }}>
+      <TableContainer sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 4, maxHeight: '70vh' }}>
         <Table stickyHeader size="small" aria-label="Permission matrix">
           <TableHead><TableRow><TableCell>Permission</TableCell>{roles.map((r) => <TableCell key={r.id} align="center">{r.name}</TableCell>)}</TableRow></TableHead>
           <TableBody>{data.permissions.map((p) => (
