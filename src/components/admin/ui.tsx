@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import Box from '@mui/material/Box';
@@ -17,7 +17,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import { brand, shadows, tones } from '@/theme/tokens';
+import { brand, shadows, tint, tones } from '@/theme/tokens';
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   return (
@@ -72,7 +72,7 @@ export function DataTable<T>({ columns, rows, getId, loading, onRowClick, page, 
   columns: Column<T>[]; rows: T[]; getId: (r: T) => string; loading?: boolean; onRowClick?: (r: T) => void;
   page?: number; limit?: number; total?: number; onPage?: (p: number) => void; empty?: string;
 }) {
-  const cell = (c: Column<T>, r: T) => (c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? '—'));
+  const cell = (c: Column<T>, r: T) => (c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? 'â€”'));
   const primary = columns.find((c) => c.primary) ?? columns[0];
   return (
     <Box sx={{ bgcolor: 'background.paper', border: `1px solid ${brand.line}`, borderRadius: 4, overflow: 'hidden', boxShadow: shadows.soft }}>
@@ -83,7 +83,7 @@ export function DataTable<T>({ columns, rows, getId, loading, onRowClick, page, 
             {loading ? Array.from({ length: 6 }).map((_, i) => <TableRow key={i}>{columns.map((c) => <TableCell key={c.key}><Skeleton /></TableCell>)}</TableRow>) : rows.length === 0 ? (
               <TableRow><TableCell colSpan={columns.length} sx={{ textAlign: 'center', py: 6, color: 'text.secondary' }}>{empty}</TableCell></TableRow>
             ) : rows.map((r) => (
-              <TableRow key={getId(r)} hover={Boolean(onRowClick)} onClick={onRowClick ? () => onRowClick(r) : undefined} sx={{ cursor: onRowClick ? 'pointer' : 'default', transition: 'background .15s', '&:hover': onRowClick ? { bgcolor: `${brand.skyLight}88` } : undefined, '&:nth-of-type(even)': { bgcolor: '#FAFCFE' }, '&:last-child td': { borderBottom: 0 } }}>
+              <TableRow key={getId(r)} hover={Boolean(onRowClick)} onClick={onRowClick ? () => onRowClick(r) : undefined} sx={{ cursor: onRowClick ? 'pointer' : 'default', transition: 'background .15s', '&:hover': onRowClick ? { bgcolor: tint(brand.skyLight, 53) } : undefined, '&:nth-of-type(even)': { bgcolor: tint(brand.surfaceMuted, 50) }, '&:last-child td': { borderBottom: 0 } }}>
                 {columns.map((c) => <TableCell key={c.key} align={c.align}>{cell(c, r)}</TableCell>)}
               </TableRow>
             ))}
@@ -128,5 +128,5 @@ export function useDisclosure(initial = false) {
   return { open, onOpen: () => setOpen(true), onClose: () => setOpen(false) };
 }
 
-export const money = (p: number | null | undefined) => (p === null || p === undefined ? '—' : new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(p / 100));
-export const dateTime = (d: string | Date | undefined | null) => (d ? new Date(d).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '—');
+export const money = (p: number | null | undefined) => (p === null || p === undefined ? 'â€”' : new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(p / 100));
+export const dateTime = (d: string | Date | undefined | null) => (d ? new Date(d).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : 'â€”');

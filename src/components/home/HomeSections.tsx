@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
@@ -52,7 +52,7 @@ const steps = [
 /** Three-step explainer on a soft tinted band. */
 export function HowItWorks() {
   return (
-    <Box component="section" sx={{ mt: { xs: 6, md: 10 }, py: { xs: 6, md: 9 }, background: `linear-gradient(180deg, ${brand.skyLight} 0%, #fff 100%)`, borderTop: `1px solid ${brand.line}`, borderBottom: `1px solid ${brand.line}` }}>
+    <Box component="section" sx={{ mt: { xs: 6, md: 10 }, py: { xs: 6, md: 9 }, background: `linear-gradient(180deg, ${brand.skyLight} 0%, ${brand.paper} 100%)`, borderTop: `1px solid ${brand.line}`, borderBottom: `1px solid ${brand.line}` }}>
       <Container maxWidth="lg">
         <Reveal>
           <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>

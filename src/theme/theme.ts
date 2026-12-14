@@ -1,28 +1,46 @@
-'use client';
-import { createTheme, type ThemeOptions } from '@mui/material/styles';
-import { belowMd, brand, radius, shadows, status } from './tokens';
+﻿'use client';
+import { createTheme } from '@mui/material/styles';
+import { belowMd, brand, darkVars, lightVars, radius, shadows, status } from './tokens';
 
 const display = 'var(--font-display), Georgia, "Times New Roman", serif';
 const body = 'var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
-const base: ThemeOptions = {
+const base: NonNullable<Parameters<typeof createTheme>[0]> = {
   breakpoints: { values: { xs: 0, sm: 600, md: 900, lg: 1200, xl: 1536 } },
   spacing: 8,
   // sx={{ borderRadius: n }} multiplies this base: n=3 -> 12px, 4 -> 16px, 5 -> 20px, 6 -> 24px, 7 -> 28px.
   shape: { borderRadius: 4 },
-  palette: {
-    mode: 'light',
-    primary: { main: brand.navy, dark: brand.navyDark, light: brand.sky, contrastText: '#fff' },
-    secondary: { main: brand.greenDark, light: brand.green, contrastText: '#fff' },
-    info: { main: status.info, light: brand.sky, contrastText: '#fff' },
-    success: { main: status.success },
-    warning: { main: status.warning, contrastText: '#fff' },
-    error: { main: status.error },
-    background: { default: brand.canvas, paper: brand.paper },
-    text: { primary: brand.ink, secondary: brand.muted },
-    divider: brand.line,
-  },
-  typography: {
+  // CSS variables + `data-theme` selector: the active scheme is switched by setting data-theme on <html>
+  // (done pre-paint by InitColorSchemeScript, and at runtime by useColorScheme).
+  cssVariables: { colorSchemeSelector: 'data-theme' },
+  colorSchemes: {
+    light: {
+      palette: {
+        primary: { main: brand.navy, dark: brand.navyDark, light: brand.sky, contrastText: '#fff' },
+        secondary: { main: brand.greenDark, light: brand.green, contrastText: '#fff' },
+        info: { main: status.info, light: brand.sky, contrastText: '#fff' },
+        success: { main: status.success },
+        warning: { main: status.warning, contrastText: '#fff' },
+        error: { main: status.error },
+        background: { default: lightVars['--vc-canvas'], paper: lightVars['--vc-paper'] },
+        text: { primary: lightVars['--vc-ink'], secondary: lightVars['--vc-muted'] },
+        divider: lightVars['--vc-line'],
+      },
+    },
+    dark: {
+      palette: {
+        primary: { main: '#8DB9F5', dark: '#6A9BE0', light: '#B5D2FA', contrastText: '#0B1220' },
+        secondary: { main: '#A6D46A', light: '#C3E595', contrastText: '#0B1220' },
+        info: { main: '#6CC4E3', light: brand.sky, contrastText: '#0B1220' },
+        success: { main: '#66BB6A' },
+        warning: { main: '#F2A33A', contrastText: '#0B1220' },
+        error: { main: '#EF7C7C' },
+        background: { default: darkVars['--vc-canvas'], paper: darkVars['--vc-paper'] },
+        text: { primary: darkVars['--vc-ink'], secondary: darkVars['--vc-muted'] },
+        divider: darkVars['--vc-line'],
+      },
+    },
+  },  typography: {
     fontFamily: body,
     h1: { fontFamily: display, fontWeight: 600, fontSize: 'clamp(2.25rem, 5vw + 1rem, 4rem)', lineHeight: 1.08, letterSpacing: '-0.02em' },
     h2: { fontFamily: display, fontWeight: 600, fontSize: 'clamp(1.75rem, 3vw + 0.75rem, 2.75rem)', lineHeight: 1.12, letterSpacing: '-0.015em' },
@@ -39,15 +57,18 @@ const base: ThemeOptions = {
   components: {
     MuiCssBaseline: {
       styleOverrides: {
-        // The storefront is light-only: declaring it stops mobile browsers' "force dark" / auto-dark from
-        // inverting parts of the page (the cause of mixed light/dark areas on Android Chrome & Samsung Internet).
-        html: { colorScheme: 'light', scrollBehavior: 'smooth', WebkitTextSizeAdjust: '100%', textSizeAdjust: '100%' },
+        // Theme-aware neutrals/surfaces (brand.* in tokens.ts) are CSS variables defined per scheme here. `color-scheme`
+        // is declared explicitly per scheme so browsers' own auto-dark never fights the app's theme.
+        ':root': { ...lightVars, colorScheme: 'light' },
+        '[data-theme="dark"]': { ...darkVars, colorScheme: 'dark' },
+        '@media print': { ':root, [data-theme="dark"]': { ...lightVars, colorScheme: 'light' } },
+        html: { scrollBehavior: 'smooth', WebkitTextSizeAdjust: '100%', textSizeAdjust: '100%' },
         // background-attachment:fixed is unsupported / janky on iOS Safari, so it is desktop-only.
-        body: { overflowX: 'hidden', paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)', WebkitFontSmoothing: 'antialiased', WebkitTapHighlightColor: 'transparent', backgroundImage: 'url(/images/molecules.svg)', backgroundRepeat: 'repeat', backgroundSize: '560px 560px', backgroundAttachment: 'scroll', '@media (min-width:900px)': { backgroundAttachment: 'fixed' } },
+        body: { overflowX: 'hidden', paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)', WebkitFontSmoothing: 'antialiased', WebkitTapHighlightColor: 'transparent', backgroundImage: 'url(/images/molecules.svg)', backgroundRepeat: 'repeat', backgroundSize: '560px 560px', backgroundAttachment: 'scroll', '@media (min-width:900px)': { backgroundAttachment: 'fixed' }, '[data-theme="dark"] &': { backgroundImage: 'none' }, '@media print': { backgroundImage: 'none' } },
         '@media (prefers-reduced-motion: reduce)': { html: { scrollBehavior: 'auto' }, '*': { animationDuration: '0.01ms !important', transitionDuration: '0.01ms !important' } },
         'a': { color: 'inherit' },
         // Navy (not sky) so the ring keeps >= 3:1 contrast on white surfaces.
-        ':focus-visible': { outline: `3px solid ${brand.navy}`, outlineOffset: 2 },
+        ':focus-visible': { outline: `3px solid ${brand.focus}`, outlineOffset: 2 },
       },
     },
     MuiButton: {
@@ -86,6 +107,8 @@ const base: ThemeOptions = {
 };
 
 export const theme = createTheme(base);
+
+export { darkVars, lightVars };
 
 declare module '@mui/material/Button' {
   interface ButtonPropsVariantOverrides {

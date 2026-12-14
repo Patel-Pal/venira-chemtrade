@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -24,6 +24,7 @@ import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import { LogoFull, LogoLink } from '@/components/common/Logo';
+import ThemeToggle from '@/components/common/ThemeToggle';
 import SearchBox from './SearchBox';
 import { useCartStore } from '@/stores/cart.store';
 import { useWishlistStore } from '@/stores/wishlist.store';
@@ -96,7 +97,7 @@ export default function StoreHeader({ announcement }: { announcement?: string })
   return (
     <>
       <AnnouncementBar text={announcement} />
-      <AppBar position="sticky" color="inherit" elevation={0} sx={{ bgcolor: 'rgba(255,255,255,0.86)', backdropFilter: 'saturate(180%) blur(16px)', borderBottom: `1px solid ${brand.line}`, boxShadow: '0 6px 24px rgba(16,36,63,0.05)', '&::after': { content: '""', position: 'absolute', left: 0, right: 0, bottom: -1, height: 2, background: `linear-gradient(90deg, ${brand.sky}, ${brand.green} 60%, transparent)`, opacity: 0.7 } }}>
+      <AppBar position="sticky" color="inherit" elevation={0} sx={{ bgcolor: brand.paperGlass, backdropFilter: 'saturate(180%) blur(16px)', borderBottom: `1px solid ${brand.line}`, boxShadow: '0 6px 24px rgba(16,36,63,0.05)', '&::after': { content: '""', position: 'absolute', left: 0, right: 0, bottom: -1, height: 2, background: `linear-gradient(90deg, ${brand.sky}, ${brand.green} 60%, transparent)`, opacity: 0.7 } }}>
         <Toolbar sx={{ gap: { xs: 0.5, md: 1.5, lg: 3 }, minHeight: { xs: 56, md: 76 }, maxWidth: 1280, width: '100%', mx: 'auto', px: { xs: 1, md: 3 } }}>
           <IconButton aria-label="Open menu" onClick={() => setMenuOpen(true)} sx={{ display: { md: 'none' } }}>
             <MenuIcon />
@@ -119,6 +120,7 @@ export default function StoreHeader({ announcement }: { announcement?: string })
             <IconButton aria-label={searchOpen ? 'Close search' : 'Search'} aria-expanded={searchOpen} onClick={() => setSearchOpen((o) => !o)} sx={{ display: { xs: 'inline-flex', md: 'none' } }}>
               {searchOpen ? <CloseIcon /> : <SearchIcon />}
             </IconButton>
+            <ThemeToggle />
             <IconButton component={Link} href="/wishlist" aria-label={`Wishlist${wishCount ? `, ${wishCount} items` : ''}`} sx={{ display: { xs: 'none', md: 'inline-flex' } }}>
               <Badge badgeContent={wishCount} color="secondary" max={99}><FavoriteBorderIcon /></Badge>
             </IconButton>

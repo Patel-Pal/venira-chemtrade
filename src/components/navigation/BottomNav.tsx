@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Paper from '@mui/material/Paper';
@@ -16,7 +16,7 @@ import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import PersonIcon from '@mui/icons-material/Person';
 import { useCartCount, useWishCount } from './StoreHeader';
-import { shadows } from '@/theme/tokens';
+import { brand, shadows } from '@/theme/tokens';
 
 /** Native-app style bottom navigation: Home, Shop (all products + category chips), Wishlist, Cart, Account. Mobile/tablet only. */
 export default function BottomNav() {
@@ -36,7 +36,7 @@ export default function BottomNav() {
 
   return (
     <Paper component="nav" aria-label="Bottom navigation" elevation={0} sx={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 1100, display: { md: 'none' }, borderRadius: 0, borderTop: '1px solid', borderColor: 'divider', boxShadow: shadows.nav, pb: 'env(safe-area-inset-bottom)' }}>
-      <BottomNavigation value={value} showLabels sx={{ height: 64, bgcolor: 'rgba(255,255,255,.96)', '& .MuiBottomNavigationAction-root': { minWidth: 0, paddingInline: 0.5, fontSize: '0.7rem' }, '& .Mui-selected': { color: 'primary.main', '& .MuiBottomNavigationAction-label': { fontWeight: 700 } } }}>
+      <BottomNavigation value={value} showLabels sx={{ height: 64, bgcolor: brand.paperGlass, '& .MuiBottomNavigationAction-root': { minWidth: 0, paddingInline: 0.5, fontSize: '0.7rem' }, '& .Mui-selected': { color: 'primary.main', '& .MuiBottomNavigationAction-label': { fontWeight: 700 } } }}>
         {items.map((i) => (
           <BottomNavigationAction key={i.href} component={Link} href={i.href} value={i.href} label={i.label} icon={value === i.href ? i.active : i.icon} />
         ))}

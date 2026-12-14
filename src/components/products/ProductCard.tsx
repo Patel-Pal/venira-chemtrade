@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import Link from 'next/link';
 import Image from 'next/image';
 import Box from '@mui/material/Box';
@@ -57,7 +57,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
             onClick={toggle}
             aria-label={inWishlist ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             aria-pressed={inWishlist}
-            sx={{ position: 'absolute', top: 6, right: 6, zIndex: 2, bgcolor: 'rgba(255,255,255,.92)', '&:hover': { bgcolor: 'background.paper' } }}
+            sx={{ position: 'absolute', top: 6, right: 6, zIndex: 2, bgcolor: brand.paperGlass, '&:hover': { bgcolor: 'background.paper' } }}
           >
             {inWishlist ? <FavoriteIcon sx={{ color: '#d6336c' }} /> : <FavoriteBorderIcon />}
           </IconButton>
@@ -65,7 +65,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
             className="qv"
             onClick={() => openQuickView(product.slug)}
             aria-label={`Quick view ${product.name}`}
-            sx={{ position: 'absolute', bottom: 8, right: 6, zIndex: 2, bgcolor: 'rgba(255,255,255,.95)', opacity: { xs: 1, md: 0 }, transition: 'opacity .2s', display: { xs: 'none', md: 'inline-flex' } }}
+            sx={{ position: 'absolute', bottom: 8, right: 6, zIndex: 2, bgcolor: brand.paperGlass, opacity: { xs: 1, md: 0 }, transition: 'opacity .2s', display: { xs: 'none', md: 'inline-flex' } }}
           >
             <VisibilityOutlinedIcon />
           </IconButton>

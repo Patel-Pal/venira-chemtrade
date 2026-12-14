@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
@@ -73,7 +73,7 @@ export default function Hero({ eyebrow, heading, subheading, ctaLabel = 'Browse 
             <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }}>
               <Box sx={{ mt: { xs: 2.5, md: 6 }, display: 'flex', gap: { xs: 1.5, md: 2 }, flexWrap: 'wrap' }}>
                 {stats.map((s) => (
-                  <Box key={s.label} sx={{ px: { xs: 2, md: 2.5 }, py: { xs: 1, md: 1.5 }, borderRadius: 4, bgcolor: 'rgba(255,255,255,.75)', backdropFilter: 'blur(8px)', border: `1px solid ${brand.line}`, boxShadow: '0 4px 16px rgba(16,36,63,.06)' }}>
+                  <Box key={s.label} sx={{ px: { xs: 2, md: 2.5 }, py: { xs: 1, md: 1.5 }, borderRadius: 4, bgcolor: brand.paperGlass, backdropFilter: 'blur(8px)', border: `1px solid ${brand.line}`, boxShadow: '0 4px 16px rgba(16,36,63,.06)' }}>
                     <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: { xs: '1.5rem', md: '1.9rem' }, fontWeight: 600, lineHeight: 1, ...gradientText(`linear-gradient(135deg, ${brand.navy}, ${brand.sky})`, brand.navyDark) }}>{s.value}</Typography>
                     <Typography variant="caption" color="text.secondary">{s.label}</Typography>
                   </Box>

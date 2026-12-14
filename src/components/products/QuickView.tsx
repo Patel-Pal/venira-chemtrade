@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import Link from 'next/link';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
@@ -13,6 +13,7 @@ import { useProductDetail } from '@/hooks/useCatalog';
 import { useAddToCart } from '@/hooks/useCommerce';
 import { Price, ErrorNote } from '@/components/common/ui';
 import { ProductImage } from './ProductCard';
+import { brand } from '@/theme/tokens';
 
 export default function QuickView() {
   const slug = useUiStore((s) => s.quickViewSlug);
@@ -23,7 +24,7 @@ export default function QuickView() {
 
   return (
     <Dialog open={Boolean(slug)} onClose={close} maxWidth="md" fullWidth aria-labelledby="qv-title">
-      <IconButton aria-label="Close quick view" onClick={close} sx={{ position: 'absolute', top: 8, right: 8, zIndex: 2, bgcolor: 'rgba(255,255,255,.9)' }}><CloseIcon /></IconButton>
+      <IconButton aria-label="Close quick view" onClick={close} sx={{ position: 'absolute', top: 8, right: 8, zIndex: 2, bgcolor: brand.paperGlass }}><CloseIcon /></IconButton>
       <DialogContent sx={{ p: 0 }}>
         {error ? <Box sx={{ p: 3 }}><ErrorNote error={error} /></Box> : (
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>

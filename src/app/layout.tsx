@@ -1,6 +1,7 @@
-import type { Metadata, Viewport } from 'next';
+﻿import type { Metadata, Viewport } from 'next';
 import { Fraunces, Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
+import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 import AppProviders from '@/components/providers/AppProviders';
 import { SAMSUNG_CLASS } from '@/theme/tokens';
 
@@ -22,9 +23,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#2B5290',
-  // "only light" opts out of browser-forced dark rendering; the storefront ships a single, fully designed theme.
-  colorScheme: 'only light',
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#2B5290' }, { media: '(prefers-color-scheme: dark)', color: '#0B1220' }],
+  // Both schemes are fully designed (see theme/tokens.ts); the user's choice is applied via data-theme.
+  colorScheme: 'light dark',
   // Required for env(safe-area-inset-*) to be non-zero on notched iPhones (used by the bottom nav).
   viewportFit: 'cover',
 };
@@ -38,6 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: `if(/SamsungBrowser/i.test(navigator.userAgent))document.documentElement.classList.add('${SAMSUNG_CLASS}')` }} />
       </head>
       <body>
+        {/* Applies the saved/system colour scheme before first paint (no flash). */}
+        <InitColorSchemeScript attribute="data-theme" defaultMode="system" />
         <AppProviders>{children}</AppProviders>
         <Analytics />
       </body>

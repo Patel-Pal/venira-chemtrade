@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useMemo, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import Box from '@mui/material/Box';
@@ -27,7 +27,7 @@ import { patch } from '@/lib/api-client';
 import { useUiStore } from '@/stores/ui.store';
 import { PageHeader } from './ui';
 import { StatusChip } from '@/components/common/ui';
-import { brand, shadows } from '@/theme/tokens';
+import { brand, shadows, tint } from '@/theme/tokens';
 
 interface Row { variantId: string; productId: string; productName: string; category: string; status: string; label: string; sku: string; pricePaise: number | null; compareAtPricePaise: number | null }
 interface Draft { price: string; mrp: string }
@@ -78,11 +78,11 @@ export default function PricingAdmin() {
     <Box>
       <PageHeader title="Pricing" subtitle="Set the selling price and MRP for every product in one place." actions={canEdit ? <Button variant="contained" startIcon={<SaveOutlinedIcon />} disabled={dirty.length === 0 || hasErrors || save.isPending} onClick={() => save.mutate()}>{dirty.length ? `Save ${dirty.length} change${dirty.length === 1 ? '' : 's'}` : 'Save changes'}</Button> : undefined} />
       <Alert severity="info" sx={{ mb: 2, borderRadius: 3 }}>
-        Enter the <b>Price</b> customers pay and, optionally, the <b>MRP</b> (the higher, struck-through price). The storefront then shows the discount like &quot;₹450 <s>₹600</s> 25% off&quot;. Leave the price empty to keep the item as &quot;Request a quote&quot;. Amounts are in rupees.
+        Enter the <b>Price</b> customers pay and, optionally, the <b>MRP</b> (the higher, struck-through price). The storefront then shows the discount like &quot;â‚¹450 <s>â‚¹600</s> 25% off&quot;. Leave the price empty to keep the item as &quot;Request a quote&quot;. Amounts are in rupees.
       </Alert>
 
       <Box component="form" onSubmit={(e) => { e.preventDefault(); setTerm(search); setPage(1); }} sx={{ display: 'flex', gap: 1.5, mb: 2, flexWrap: 'wrap', alignItems: 'center' }}>
-        <TextField size="small" placeholder="Search products…" value={search} onChange={(e) => setSearch(e.target.value)} sx={{ flex: 1, minWidth: 220 }} slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small" /></InputAdornment> } }} />
+        <TextField size="small" placeholder="Search productsâ€¦" value={search} onChange={(e) => setSearch(e.target.value)} sx={{ flex: 1, minWidth: 220 }} slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small" /></InputAdornment> } }} />
         <TextField select size="small" label="Category" value={categoryId} onChange={(e) => { setCategoryId(e.target.value); setPage(1); }} sx={{ minWidth: 200 }}>
           <MenuItem value="">All categories</MenuItem>
           {cats.filter((c) => !c.parentId).map((c) => <MenuItem key={c.id} value={c.id}>{c.name}</MenuItem>)}
@@ -99,8 +99,8 @@ export default function PricingAdmin() {
                 <TableCell>Product</TableCell>
                 <TableCell>Category</TableCell>
                 <TableCell>Pack</TableCell>
-                <TableCell sx={{ width: 150 }}>Price (₹)</TableCell>
-                <TableCell sx={{ width: 150 }}>MRP (₹)</TableCell>
+                <TableCell sx={{ width: 150 }}>Price (â‚¹)</TableCell>
+                <TableCell sx={{ width: 150 }}>MRP (â‚¹)</TableCell>
                 <TableCell sx={{ width: 110 }}>Discount</TableCell>
               </TableRow>
             </TableHead>
@@ -113,7 +113,7 @@ export default function PricingAdmin() {
                 const changed = toPaise(d.price) !== r.pricePaise || toPaise(d.mrp) !== r.compareAtPricePaise;
                 const pct = !err && d.price && d.mrp && Number(d.mrp) > Number(d.price) ? Math.round((1 - Number(d.price) / Number(d.mrp)) * 100) : 0;
                 return (
-                  <TableRow key={r.variantId} hover sx={{ bgcolor: changed ? `${brand.skyLight}88` : undefined }}>
+                  <TableRow key={r.variantId} hover sx={{ bgcolor: changed ? tint(brand.skyLight, 53) : undefined }}>
                     <TableCell sx={{ fontWeight: 600 }}>{r.productName} {r.status !== 'published' && <StatusChip status={r.status} />}</TableCell>
                     <TableCell>{r.category}</TableCell>
                     <TableCell><Chip size="small" label={r.label} /></TableCell>
@@ -123,7 +123,7 @@ export default function PricingAdmin() {
                     <TableCell>
                       <TextField size="small" type="number" value={d.mrp} disabled={!canEdit} error={Boolean(err) && valid(d.price)} helperText={err && valid(d.price) ? err : undefined} onChange={(e) => setField(r, 'mrp', e.target.value)} placeholder="Optional" slotProps={{ htmlInput: { min: 0, step: '0.01', 'aria-label': `MRP for ${r.productName}` } }} />
                     </TableCell>
-                    <TableCell>{pct > 0 ? <Chip size="small" label={`${pct}% off`} sx={{ bgcolor: brand.greenLight, color: brand.greenDark, fontWeight: 700 }} /> : d.price === '' ? <Chip size="small" label="Quote" /> : '—'}</TableCell>
+                    <TableCell>{pct > 0 ? <Chip size="small" label={`${pct}% off`} sx={{ bgcolor: brand.greenLight, color: brand.greenDark, fontWeight: 700 }} /> : d.price === '' ? <Chip size="small" label="Quote" /> : 'â€”'}</TableCell>
                   </TableRow>
                 );
               })}

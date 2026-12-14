@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import Image from 'next/image';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
@@ -193,7 +193,7 @@ export default async function HomePage() {
                     <Rating value={r.rating} readOnly size="small" />
                     {r.title && <Typography sx={{ fontWeight: 700, mt: 1 }}>{r.title}</Typography>}
                     <Typography color="text.secondary" sx={{ mt: 0.5 }}>{r.body}</Typography>
-                    <Typography variant="caption" sx={{ mt: 2, display: 'block', fontWeight: 600 }}>{r.userName}{r.verifiedPurchase ? ' · Verified purchase' : ''}</Typography>
+                    <Typography variant="caption" sx={{ mt: 2, display: 'block', fontWeight: 600 }}>{r.userName}{r.verifiedPurchase ? ' Â· Verified purchase' : ''}</Typography>
                   </Box>
                 </StaggerItem>
               ))}
@@ -207,7 +207,7 @@ export default async function HomePage() {
       {settings.featureFlags.newsletter !== false && (
         <Container maxWidth="md" sx={{ mt: { xs: 6, md: 10 } }}>
           <Reveal>
-            <Box sx={{ textAlign: 'center', p: { xs: 3, md: 6 }, borderRadius: 7, background: `linear-gradient(135deg, ${brand.skyLight}, #fff 50%, ${brand.greenLight})`, border: `1px solid ${brand.line}` }}>
+            <Box sx={{ textAlign: 'center', p: { xs: 3, md: 6 }, borderRadius: 7, background: `linear-gradient(135deg, ${brand.skyLight}, ${brand.paper} 50%, ${brand.greenLight})`, border: `1px solid ${brand.line}` }}>
               <Typography variant="h3" component="h2">Get updates from Venira Chemtrade</Typography>
               <Typography color="text.secondary" sx={{ mt: 1, mb: 3 }}>New ingredients, offers and announcements.</Typography>
               <Box sx={{ maxWidth: 480, mx: 'auto' }}><NewsletterForm /></Box>

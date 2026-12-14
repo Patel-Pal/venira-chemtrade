@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -36,7 +36,7 @@ import { useCartStore } from '@/stores/cart.store';
 import { useUiStore } from '@/stores/ui.store';
 import { optimizedImage } from '@/utils/image';
 import { formatPaise } from '@/utils/money';
-import { brand, shadows } from '@/theme/tokens';
+import { brand, shadows, tint } from '@/theme/tokens';
 
 export default function ProductDetailView({ product, related, reviewsEnabled }: { product: ProductDetailDTO; related: ProductCardDTO[]; reviewsEnabled: boolean }) {
   const router = useRouter();
@@ -94,7 +94,7 @@ export default function ProductDetailView({ product, related, reviewsEnabled }: 
         <Box sx={{ position: { md: 'sticky' }, top: { md: 100 } }}>
           <Box sx={{ position: 'relative', aspectRatio: '1 / 1', borderRadius: 6, overflow: 'hidden', bgcolor: brand.canvas, border: `1px solid ${brand.line}`, boxShadow: shadows.lift }}>
             <ProductImage src={images[imgIdx]?.url} alt={images[imgIdx]?.alt ?? product.name} sizes="(max-width:900px) 100vw, 600px" priority />
-            {images.length === 0 && <Chip size="small" label="Product image coming soon" sx={{ position: 'absolute', bottom: 12, left: 12, bgcolor: 'rgba(255,255,255,.9)' }} />}
+            {images.length === 0 && <Chip size="small" label="Product image coming soon" sx={{ position: 'absolute', bottom: 12, left: 12, bgcolor: brand.paperGlass }} />}
           </Box>
           {images.length > 1 && (
             <Box sx={{ display: 'flex', gap: 1, mt: 1.5, overflowX: 'auto', pb: 0.5 }} role="listbox" aria-label="Product images">
@@ -117,7 +117,7 @@ export default function ProductDetailView({ product, related, reviewsEnabled }: 
           </Box>
           {product.shortDescription && <Typography sx={{ mt: 2 }} color="text.secondary">{product.shortDescription}</Typography>}
 
-          <Box sx={{ mt: 3, p: 2.5, borderRadius: 4, border: `1px solid ${brand.line}`, background: `linear-gradient(135deg, ${brand.skyLight}88, ${brand.paper} 60%)` }}>
+          <Box sx={{ mt: 3, p: 2.5, borderRadius: 4, border: `1px solid ${brand.line}`, background: `linear-gradient(135deg, ${tint(brand.skyLight, 53)}, ${brand.paper} 60%)` }}>
             {variant ? <Price minPaise={variant.pricePaise} comparePaise={variant.compareAtPricePaise} onRequest={variant.pricePaise === null} size="lg" /> : <Price minPaise={null} onRequest />}
             {variant && variant.pricePaise !== null && variant.compareAtPricePaise && variant.compareAtPricePaise > variant.pricePaise && (
               <Chip size="small" color="secondary" label={`Save ${formatPaise(variant.compareAtPricePaise - variant.pricePaise)}`} sx={{ mt: 1 }} />
@@ -196,10 +196,10 @@ export default function ProductDetailView({ product, related, reviewsEnabled }: 
 
       {/* Sticky mobile purchase bar, sits above the bottom navigation */}
       {!onRequest && (
-        <Box sx={{ display: { xs: 'flex', md: 'none' }, position: 'fixed', left: 0, right: 0, bottom: 'calc(64px + env(safe-area-inset-bottom))', zIndex: 1090, gap: 1, p: 1.5, bgcolor: 'rgba(255,255,255,.97)', borderTop: `1px solid ${brand.line}`, backdropFilter: 'blur(8px)' }}>
+        <Box sx={{ display: { xs: 'flex', md: 'none' }, position: 'fixed', left: 0, right: 0, bottom: 'calc(64px + env(safe-area-inset-bottom))', zIndex: 1090, gap: 1, p: 1.5, bgcolor: brand.paperGlass, borderTop: `1px solid ${brand.line}`, backdropFilter: 'blur(8px)' }}>
           <QuantityStepper value={qty} onChange={setQty} max={maxQty} size="sm" />
           <Button variant="contained" size="large" fullWidth disabled={!canBuy} onClick={() => variant && addToCart(variant.id, qty, product.name)}>
-            {canBuy ? `Add · ${formatPaise((variant?.pricePaise ?? 0) * qty)}` : outOfStock ? 'Out of stock' : 'Unavailable'}
+            {canBuy ? `Add Â· ${formatPaise((variant?.pricePaise ?? 0) * qty)}` : outOfStock ? 'Out of stock' : 'Unavailable'}
           </Button>
         </Box>
       )}
